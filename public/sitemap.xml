@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://tools.kixtools.com/</loc></url>
+  <url><loc>https://tools.kixtools.com/about</loc></url>
+  <url><loc>https://tools.kixtools.com/ascii-text-drawer</loc></url>
+  <url><loc>https://tools.kixtools.com/base-converter</loc></url>
+  <url><loc>https://tools.kixtools.com/base64-file-converter</loc></url>
+  <url><loc>https://tools.kixtools.com/base64-string-converter</loc></url>
+  <url><loc>https://tools.kixtools.com/basic-auth-generator</loc></url>
+  <url><loc>https://tools.kixtools.com/bcrypt</loc></url>
+  <url><loc>https://tools.kixtools.com/benchmark-builder</loc></url>
+  <url><loc>https://tools.kixtools.com/bip39-generator</loc></url>
+  <url><loc>https://tools.kixtools.com/camera-recorder</loc></url>
+  <url><loc>https://tools.kixtools.com/case-converter</loc></url>
+  <url><loc>https://tools.kixtools.com/chmod-calculator</loc></url>
+  <url><loc>https://tools.kixtools.com/chronometer</loc></url>
+  <url><loc>https://tools.kixtools.com/color-converter</loc></url>
+  <url><loc>https://tools.kixtools.com/crontab-generator</loc></url>
+  <url><loc>https://tools.kixtools.com/date-converter</loc></url>
+  <url><loc>https://tools.kixtools.com/device-information</loc></url>
+  <url><loc>https://tools.kixtools.com/docker-run-to-docker-compose-converter</loc></url>
+  <url><loc>https://tools.kixtools.com/email-normalizer</loc></url>
+  <url><loc>https://tools.kixtools.com/emoji-picker</loc></url>
+  <url><loc>https://tools.kixtools.com/encryption</loc></url>
+  <url><loc>https://tools.kixtools.com/eta-calculator</loc></url>
+  <url><loc>https://tools.kixtools.com/git-memo</loc></url>
+  <url><loc>https://tools.kixtools.com/hash-text</loc></url>  <url><loc>https://tools.kixtools.com/hmac-generator</loc></url>
+  <url><loc>https://tools.kixtools.com/html-entities</loc></url>
+  <url><loc>https://tools.kixtools.com/html-wysiwyg-editor</loc></url>
+  <url><loc>https://tools.kixtools.com/http-status-codes</loc></url>
+  <url><loc>https://tools.kixtools.com/iban-validator-and-parser</loc></url>
+<url><loc>https://tools.kixtools.com/ipv4-address-converter</loc></url>
+<url><loc>https://tools.kixtools.com/ipv4-range-expander</loc></url>
+<url><loc>https://tools.kixtools.com/ipv4-subnet-calculator</loc></url>
+<url><loc>https://tools.kixtools.com/ipv6-ula-generator</loc></url>
+<url><loc>https://tools.kixtools.com/json-diff</loc></url>
+<url><loc>https://tools.kixtools.com/json-minify</loc></url><url><loc>https://tools.kixtools.com/json-prettify</loc></url>
+<url><loc>https://tools.kixtools.com/json-to-csv</loc></url>
+<url><loc>https://tools.kixtools.com/json-to-toml</loc></url>
+<url><loc>https://tools.kixtools.com/json-to-xml</loc></url>
+<url><loc>https://tools.kixtools.com/json-to-yaml-converter</loc></url>
+<url><loc>https://tools.kixtools.com/jwt-parser</loc></url>
+<url><loc>https://tools.kixtools.com/keycode-info</loc></url>
+<url><loc>https://tools.kixtools.com/list-converter</loc></url>
+<url><loc>https://tools.kixtools.com/lorem-ipsum-generator</loc></url>
+<url><loc>https://tools.kixtools.com/mac-address-generator</loc></url>
+<url><loc>https://tools.kixtools.com/mac-address-lookup</loc></url>
+<url><loc>https://tools.kixtools.com/markdown-to-html</loc></url>
+<url><loc>https://tools.kixtools.com/math-evaluator</loc></url>
+<url><loc>https://tools.kixtools.com/mime-types</loc></url>
+<url><loc>https://tools.kixtools.com/numeronym-generator</loc></url>
+<url><loc>https://tools.kixtools.com/og-meta-generator</loc></url><url><loc>https://tools.kixtools.com/otp-generator</loc></url>
+<url><loc>https://tools.kixtools.com/password-strength-analyser</loc></url>
+<url><loc>https://tools.kixtools.com/pdf-signature-checker</loc></url>
+<url><loc>https://tools.kixtools.com/percentage-calculator</loc></url>
+<url><loc>https://tools.kixtools.com/phone-parser-and-formatter</loc></url>
+<url><loc>https://tools.kixtools.com/qrcode-generator</loc></url>
+<url><loc>https://tools.kixtools.com/random-port-generator</loc></url>
+<url><loc>https://tools.kixtools.com/regex-memo</loc></url>
+<url><loc>https://tools.kixtools.com/regex-tester</loc></url>
+<url><loc>https://tools.kixtools.com/roman-numeral-converter</loc></url>
+<url><loc>https://tools.kixtools.com/rsa-key-pair-generator</loc></url>
+<url><loc>https://tools.kixtools.com/safelink-decoder</loc></url><url><loc>https://tools.kixtools.com/slugify-string</loc></url>
+<url><loc>https://tools.kixtools.com/sql-prettify</loc></url>
+<url><loc>https://tools.kixtools.com/string-obfuscator</loc></url><url><loc>https://tools.kixtools.com/svg-placeholder-generator</loc></url>
+<url><loc>https://tools.kixtools.com/temperature-converter</loc></url>
+<url><loc>https://tools.kixtools.com/text-diff</loc></url>
+<url><loc>https://tools.kixtools.com/text-statistics</loc></url>
+<url><loc>https://tools.kixtools.com/text-to-binary</loc></url>
+<url><loc>https://tools.kixtools.com/text-to-nato-alphabet</loc></url>
+<url><loc>https://tools.kixtools.com/text-to-unicode</loc></url>
+<url><loc>https://tools.kixtools.com/token-generator</loc></url>
+<url><loc>https://tools.kixtools.com/toml-to-json</loc></url>
+<url><loc>https://tools.kixtools.com/toml-to-yaml</loc></url>
+<url><loc>https://tools.kixtools.com/ulid-generator</loc></url>
+<url><loc>https://tools.kixtools.com/url-encoder</loc></url>
+<url><loc>https://tools.kixtools.com/url-parser</loc></url>
+<url><loc>https://tools.kixtools.com/user-agent-parser</loc></url>
+<url><loc>https://tools.kixtools.com/uuid-generator</loc></url>
+<url><loc>https://tools.kixtools.com/wifi-qrcode-generator</loc></url>
+<url><loc>https://tools.kixtools.com/xml-formatter</loc></url>
+<url><loc>https://tools.kixtools.com/xml-to-json</loc></url>
+<url><loc>https://tools.kixtools.com/yaml-prettify</loc></url><url><loc>https://tools.kixtools.com/yaml-to-json-converter</loc></url>
+<url><loc>https://tools.kixtools.com/yaml-to-toml</loc></url>
+</urlset>
