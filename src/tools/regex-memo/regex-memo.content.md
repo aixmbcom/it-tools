@@ -117,5 +117,5 @@ Expression | Description
 
 ## References and tools
 
-- [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions)
-- [RegExplained](https://leaverou.github.io/regexplained/)
+- [Kix Dev Tools guides](/guides)
+- [AI星码 practical guides](https://aixmb.com/)

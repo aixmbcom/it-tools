@@ -8,18 +8,18 @@ home:
   toggleMenu: '切换菜单'
   home: '主页'
   uiLib: 'UI 库'
-  support: '支持 IT 工具开发'
-  buyMeACoffee: '赞助'
+  support: 'KixTools 更多免费工具'
+  buyMeACoffee: 'PDF 工具'
   follow:
-    title: '关注我们'
-    p1: '给我们 Star'
-    githubRepository: 'GitHub 仓库'
-    p2: '关注我们的'
-    twitterXAccount: 'Kix Dev Tools X 账号'
-    thankYou: '感谢您的支持！'
+    title: 'KixTools 更多工具'
+    p1: '视频音频转换用'
+    convertLabel: 'KixConvert'
+    p2: '实用教程看'
+    blogLabel: 'AI星码 blog'
+    thankYou: '免费使用，不用注册'
   nav:
-    github: 'GitHub 仓库'
-    githubRepository: 'GitHub 仓库'
+    moreTools: '更多工具'
+    moreToolsLabel: 'KixTools 全部网站'
     twitterX: 'Twitter 账号'
     twitterXAccount: 'Kix Dev Tools X 账号'
     about: '关于 Kix Dev Tools'
@@ -33,7 +33,7 @@ about:
 
     Kix Dev Tools 由 Corentin Thomasset 用 ❤ 开发，汇集了对开发人员和 IT 从业者有用的工具。如果对您有帮助，请将其分享给您的朋友，并且添加到收藏夹中！
 
-    Kix Dev Tools 永久免费且开源（GPL-3.0 许可证），但需要资金用于托管和续订域名。如果您想支持我的工作，并鼓励我添加更多工具，请考虑通过 [赞助我](https://www.buymeacoffee.com/cthmsst) 进行支持。
+    Kix Dev Tools 永久免费且开源（GPL-3.0 许可证），但需要资金用于托管和续订域名。如果您想支持我的工作，并鼓励我添加更多工具，请考虑通过 [KixTools](https://aixmb.cn/) 进行支持。
 
     ## 技术
 

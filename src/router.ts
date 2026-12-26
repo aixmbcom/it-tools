@@ -27,6 +27,16 @@ const router = createRouter({
       component: HomePage,
     },
     {
+      path: '/guides',
+      name: 'guides',
+      component: () => import('./pages/Guides.page.vue'),
+    },
+    {
+      path: '/guides/:slug',
+      name: 'guide',
+      component: () => import('./pages/Guide.page.vue'),
+    },
+    {
       path: '/about',
       name: 'about',
       component: () => import('./pages/About.vue'),

@@ -8,18 +8,18 @@ home:
   toggleMenu: 'Vekslemenmy'
   home: Hjem
   uiLib: 'UI Bib'
-  support: 'Støtt utviklingen av Kix Dev Tools'
-  buyMeACoffee: 'Kjøp en kaffe til meg'
+  support: 'Flere gratis KixTools'
+  buyMeACoffee: 'PDF-verktøy'
   follow:
-    title: 'Liker du it-tools?'
-    p1: 'Gi oss en stjerne på'
-    githubRepository: 'Kix Dev Tools GitHub-depotet'
-    p2: 'eller følg oss på'
-    twitterXAccount: 'Kix Dev Tools sin X konto'
-    thankYou: 'Tusen takk!'
+    title: 'Mer fra KixTools'
+    p1: 'Konverter video og lyd med'
+    convertLabel: 'KixConvert'
+    p2: 'eller les praktiske guider på'
+    blogLabel: 'AI星码 blog'
+    thankYou: 'Gratis, ingen konto'
   nav:
-    github: 'GitHub-depot'
-    githubRepository: 'Kix Dev Tools GitHub-depot'
+    moreTools: 'Flere Kix-verktøy'
+    moreToolsLabel: 'Alle KixTools-nettsteder'
     twitterX: 'X konto'
     twitterXAccount: 'Kix Dev Tools X konto'
     about: 'Om  Kix Dev Tools'
@@ -33,7 +33,7 @@ about:
 
     Denne vidunderlige nettsiden, laget med ❤ av Corentin Thomasset , sammenstiller nyttige verktøy for utviklere og folk som jobber innen IT. Hvis du finner dette nyttig, Del det gjerne med andre som du tror kan få nytte av dette, og ikke glem å lage et bokmerke!
 
-    Kix Dev Tools er åpen kildekode (under GPL-3.0 lisensen) og gratis, og det vil det alltid være, men det koster å drifte og å fornye domenet. Hvis du ønsker å støtte arbeidet mitt, og motivere meg til å legge til flere verktøy, gjerne støtt meg ved å [sponse meg](https://www.buymeacoffee.com/cthmsst).
+    Kix Dev Tools er åpen kildekode (under GPL-3.0 lisensen) og gratis, og det vil det alltid være, men det koster å drifte og å fornye domenet. Hvis du ønsker å støtte arbeidet mitt, og motivere meg til å legge til flere verktøy, gjerne støtt meg ved å [KixTools](https://aixmb.cn/).
 
     ## Teknologier
 

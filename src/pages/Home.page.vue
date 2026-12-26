@@ -7,6 +7,7 @@ import ColoredCard from '../components/ColoredCard.vue';
 import ToolCard from '../components/ToolCard.vue';
 import { useToolStore } from '@/tools/tools.store';
 import { config } from '@/config';
+import { guides } from './guides.data';
 
 const toolStore = useToolStore();
 
@@ -32,18 +33,18 @@ function onUpdateFavoriteTools() {
         <ColoredCard v-if="config.showBanner" :title="$t('home.follow.title')" :icon="IconHeart">
           {{ $t('home.follow.p1') }}
           <a
-            href="https://github.com/aixmbcom/it-tools"
+            href="https://kixconvert.com/"
             rel="noopener"
             target="_blank"
-            :aria-label="$t('home.follow.githubRepository')"
-          >GitHub</a>
+            :aria-label="$t('home.follow.convertLabel')"
+          >KixConvert</a>
           {{ $t('home.follow.p2') }}
           <a
-            href="https://tools.kixtools.com/"
+            href="https://aixmb.com/"
             rel="noopener"
             target="_blank"
-            :aria-label="$t('home.follow.twitterXAccount')"
-          >X</a>.
+            :aria-label="$t('home.follow.blogLabel')"
+          >AI星码</a>.
           {{ $t('home.follow.thankYou') }}
           <n-icon :component="IconHeart" />
         </ColoredCard>
@@ -81,6 +82,18 @@ function onUpdateFavoriteTools() {
       </div>
 
       <h3 class="mb-5px mt-25px text-neutral-400 font-500">
+        Guides
+      </h3>
+      <div class="grid grid-cols-1 gap-12px md:grid-cols-3">
+        <div v-for="g in guides" :key="g.slug" class="guide-card">
+          <RouterLink :to="`/guides/${g.slug}`">{{ g.title }}</RouterLink>
+          <p>{{ g.description }}</p>
+          <span>{{ g.date }}</span>
+        </div>
+      </div>
+      <p class="mt-10px"><RouterLink to="/guides">All guides →</RouterLink></p>
+
+      <h3 class="mb-5px mt-25px text-neutral-400 font-500">
         {{ $t('home.categories.allTools') }}
       </h3>
       <div class="grid grid-cols-1 gap-12px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -91,10 +104,12 @@ function onUpdateFavoriteTools() {
 </template>
 
 <style scoped lang="less">
+.guide-card{border:1px solid rgba(128,128,128,.25);border-radius:14px;padding:16px}.guide-card p{opacity:.75;line-height:1.6;font-size:14px}.guide-card span{opacity:.55;font-size:12px}
 .kix-hero{max-width:820px;margin:0 auto 28px;padding:28px;border-radius:18px;background:linear-gradient(135deg,#0f766e,#134e4a);color:#ecfdf5}
 .kix-hero h1{font-size:32px;line-height:1.2;margin:0 0 10px}
 .kix-hero p{margin:0;line-height:1.7;color:#ccfbf1}
-@media(max-width:640px){.kix-hero{padding:20px}.kix-hero h1{font-size:24px}}
+@media(max-width:640px){.guide-card{border:1px solid rgba(128,128,128,.25);border-radius:14px;padding:16px}.guide-card p{opacity:.75;line-height:1.6;font-size:14px}.guide-card span{opacity:.55;font-size:12px}
+.kix-hero{padding:20px}.kix-hero h1{font-size:24px}}
 .height-enter-active,
 .height-leave-active {
   transition: all 0.5s ease-in-out;

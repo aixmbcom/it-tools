@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconBrandGithub, IconInfoCircle, IconMoon, IconSun } from '@tabler/icons-vue';
+import { IconLayoutGrid, IconBook, IconInfoCircle, IconMoon, IconSun } from '@tabler/icons-vue';
 import { useStyleStore } from '@/stores/style.store';
 
 const styleStore = useStyleStore();
@@ -7,20 +7,25 @@ const { isDarkTheme } = toRefs(styleStore);
 </script>
 
 <template>
-  <c-tooltip :tooltip="$t('home.nav.github')" position="bottom">
+  <c-tooltip :tooltip="$t('home.nav.moreTools')" position="bottom">
     <c-button
       circle
       variant="text"
-      href="https://github.com/aixmbcom/it-tools"
+      href="https://aixmb.cn/"
       target="_blank"
       rel="noopener noreferrer"
-      :aria-label="$t('home.nav.githubRepository')"
+      :aria-label="$t('home.nav.moreToolsLabel')"
     >
-      <n-icon size="25" :component="IconBrandGithub" />
+      <n-icon size="25" :component="IconLayoutGrid" />
     </c-button>
   </c-tooltip>
 
 
+  <c-tooltip tooltip="Guides" position="bottom">
+    <c-button circle variant="text" to="/guides" aria-label="Guides">
+      <n-icon size="25" :component="IconBook" />
+    </c-button>
+  </c-tooltip>
   <c-tooltip :tooltip="$t('home.nav.about')" position="bottom">
     <c-button circle variant="text" to="/about" :aria-label="$t('home.nav.aboutLabel')">
       <n-icon size="25" :component="IconInfoCircle" />

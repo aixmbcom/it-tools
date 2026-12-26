@@ -8,18 +8,18 @@ home:
   toggleMenu: 'Toggle menu'
   home: Home
   uiLib: 'UI Lib'
-  support: 'Apoyar el desarrollo de Kix Dev Tools'
-  buyMeACoffee: 'Buy me a coffee'
+  support: 'Más herramientas gratuitas de KixTools'
+  buyMeACoffee: 'Herramientas PDF'
   follow:
-    title: 'Te gustan las it-tools?'
-    p1: 'Danos una estrella en'
-    githubRepository: 'Repositorio de Kix Dev Tools en GitHub'
-    p2: 'o síguenos en'
-    twitterXAccount: 'Cuenta de X de Kix Dev Tools'
-    thankYou: 'Muchas gracias!'
+    title: 'Más de KixTools'
+    p1: 'Convierte vídeo y audio con'
+    convertLabel: 'KixConvert'
+    p2: 'o lee guías prácticas en'
+    blogLabel: 'AI星码 blog'
+    thankYou: 'Gratis, sin registro'
   nav:
-    github: 'Repositorio en github'
-    githubRepository: 'Kix Dev Tools GitHub repository'
+    moreTools: 'Más herramientas Kix'
+    moreToolsLabel: 'Todos los sitios KixTools'
     twitterX: 'Cuenta de X'
     twitterXAccount: 'Cuenta de X de Kix Dev Tools'
     about: 'Sobre  Kix Dev Tools'
@@ -33,7 +33,7 @@ about:
 
     Este maravilloso sitio web, hecho con ❤ por Corentin Thomasset , agrega herramientas útiles para desarrolladores y personas que trabajan en IT. Si lo encuentra útil, no dude en compartirlo con las personas que crea que también pueden encontrarlo útil y ¡no olvide marcarlo como favorito en su barra de accesos directos!
 
-    Kix Dev Tools es de código abierto (under the GPL-3.0 license) y gratis, y siempre lo será, pero me cuesta dinero alojar y renovar el nombre de dominio. Si desea apoyar mi trabajo y animarme a agregar más herramientas, considere apoyarme a través de[sponsoring me](https://www.buymeacoffee.com/cthmsst).
+    Kix Dev Tools es de código abierto (under the GPL-3.0 license) y gratis, y siempre lo será, pero me cuesta dinero alojar y renovar el nombre de dominio. Si desea apoyar mi trabajo y animarme a agregar más herramientas, considere apoyarme a través de[KixTools](https://aixmb.cn/).
 
     ## Tecnologías
 

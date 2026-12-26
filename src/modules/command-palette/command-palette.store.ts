@@ -6,7 +6,7 @@ import { useFuzzySearch } from '@/composable/fuzzySearch';
 import { useStyleStore } from '@/stores/style.store';
 
 import SunIcon from '~icons/mdi/white-balance-sunny';
-import GithubIcon from '~icons/mdi/github';
+import AppsIcon from '~icons/mdi/apps';
 import BugIcon from '~icons/mdi/bug-outline';
 import DiceIcon from '~icons/mdi/dice-5';
 import InfoIcon from '~icons/mdi/information-outline';
@@ -47,16 +47,16 @@ export const useCommandPaletteStore = defineStore('command-palette', () => {
       keywords: ['dark', 'theme', 'toggle', 'mode', 'light', 'system'],
     },
     {
-      name: 'Github repository',
-      href: 'https://github.com/aixmbcom/it-tools',
+      name: 'More Kix tools',
+      href: 'https://aixmb.cn/',
       category: 'External',
-      description: 'View the source code of it-tools on Github.',
-      keywords: ['github', 'repo', 'repository', 'source', 'code'],
-      icon: GithubIcon,
+      description: 'Browse the other free KixTools websites.',
+      keywords: ['more', 'tools', 'kixtools', 'sister', 'sites'],
+      icon: AppsIcon,
     },
     {
       name: 'Report a bug or an issue',
-      description: 'Report a bug or an issue to help improve it-tools.',
+      description: 'Report a bug or an issue to help improve Kix Dev Tools.',
       href: 'https://github.com/aixmbcom/it-tools/issues/new',
       category: 'Actions',
       keywords: ['report', 'issue', 'bug', 'problem', 'error'],
@@ -64,7 +64,7 @@ export const useCommandPaletteStore = defineStore('command-palette', () => {
     },
     {
       name: 'About',
-      description: 'Learn more about IT-Tools.',
+      description: 'Learn more about Kix Dev Tools.',
       to: '/about',
       category: 'Pages',
       keywords: ['about', 'learn', 'more', 'info', 'information'],
