@@ -1,4 +1,6 @@
 /* TEAM */
-Developer: Corentin Thomasset
-Site: https://github.com/CorentinTh
-Twitter: @cthmsst
+Site: Kix Dev Tools
+URL: https://tools.kixtools.com/
+
+/* THANKS */
+Based on the open-source IT Tools project (GPL-3.0), see LICENSE.

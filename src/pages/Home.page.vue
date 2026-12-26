@@ -10,7 +10,7 @@ import { config } from '@/config';
 
 const toolStore = useToolStore();
 
-useHead({ title: 'IT Tools - Handy online tools for developers' });
+useHead({ title: 'Kix Dev Tools - Free Online Developer Tools' });
 const { t } = useI18n();
 
 const favoriteTools = computed(() => toolStore.favoriteTools);
@@ -23,19 +23,23 @@ function onUpdateFavoriteTools() {
 
 <template>
   <div class="pt-50px">
+    <section class="kix-hero">
+      <h1>Developer tools, right in your browser</h1>
+      <p>Format JSON, decode Base64 and JWTs, generate UUIDs and hashes, test regex and convert data — 86 free utilities that run locally on your device. Nothing you paste is uploaded, and no account is needed.</p>
+    </section>
     <div class="grid-wrapper">
       <div class="grid grid-cols-1 gap-12px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2 xl:grid-cols-4">
         <ColoredCard v-if="config.showBanner" :title="$t('home.follow.title')" :icon="IconHeart">
           {{ $t('home.follow.p1') }}
           <a
-            href="https://github.com/CorentinTh/it-tools"
+            href="https://github.com/aixmbcom/it-tools"
             rel="noopener"
             target="_blank"
             :aria-label="$t('home.follow.githubRepository')"
           >GitHub</a>
           {{ $t('home.follow.p2') }}
           <a
-            href="https://x.com/ittoolsdottech"
+            href="https://tools.kixtools.com/"
             rel="noopener"
             target="_blank"
             :aria-label="$t('home.follow.twitterXAccount')"
@@ -87,6 +91,10 @@ function onUpdateFavoriteTools() {
 </template>
 
 <style scoped lang="less">
+.kix-hero{max-width:820px;margin:0 auto 28px;padding:28px;border-radius:18px;background:linear-gradient(135deg,#0f766e,#134e4a);color:#ecfdf5}
+.kix-hero h1{font-size:32px;line-height:1.2;margin:0 0 10px}
+.kix-hero p{margin:0;line-height:1.7;color:#ccfbf1}
+@media(max-width:640px){.kix-hero{padding:20px}.kix-hero h1{font-size:24px}}
 .height-enter-active,
 .height-leave-active {
   transition: all 0.5s ease-in-out;

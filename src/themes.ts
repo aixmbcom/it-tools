@@ -5,7 +5,7 @@ export const lightThemeOverrides: GlobalThemeOverrides = {
     itemHeight: '32px',
   },
 
-  Layout: { color: '#f1f5f9' },
+  common:{primaryColor:'#0f766e',primaryColorHover:'#14b8a6',primaryColorPressed:'#115e59',primaryColorSuppl:'#f59e0b',borderRadius:'10px'},Layout: { color: '#f0fdfa', siderColor:'#ffffff' },Card:{borderRadius:'14px'},
 
   AutoComplete: {
     peers: {
@@ -16,10 +16,10 @@ export const lightThemeOverrides: GlobalThemeOverrides = {
 
 export const darkThemeOverrides: GlobalThemeOverrides = {
   common: {
-    primaryColor: '#1ea54cFF',
-    primaryColorHover: '#36AD6AFF',
-    primaryColorPressed: '#0C7A43FF',
-    primaryColorSuppl: '#36AD6AFF',
+    primaryColor: '#2dd4bfFF',
+    primaryColorHover: '#5eead4FF',
+    primaryColorPressed: '#14b8a6FF',
+    primaryColorSuppl: '#5eead4FF',
   },
 
   Notification: {
@@ -37,14 +37,14 @@ export const darkThemeOverrides: GlobalThemeOverrides = {
   },
 
   Layout: {
-    color: '#1c1c1c',
-    siderColor: '#232323',
+    color: '#0b1220',
+    siderColor: '#0f172a',
     siderBorderColor: 'transparent',
   },
 
   Card: {
-    color: '#232323',
-    borderColor: '#282828',
+    color: '#111827',
+    borderColor: '#1f2937',
   },
 
   Table: {
