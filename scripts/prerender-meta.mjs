@@ -16,12 +16,12 @@ for(const d of fs.readdirSync('src/tools')){const f=`src/tools/${d}/index.ts`; i
  const s=fs.readFileSync(f,'utf8'); const m=s.match(/path:\s*'\/([\w-]+)'/); if(m) paths.push(m[1]);}
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const shell=fs.readFileSync(path.join(dist,'index.html'),'utf8');
-const urls=[`${base}/`,`${base}/about`];
+const urls=[`${base}/`,`${base}/about/`];
 for(const slug of paths.sort()){
  const t=tools[slug]||{}; const name=t.title||slug.replace(/-/g,' ');
  const title=`${name} Online - Free | Kix Dev Tools`;
  const desc=(t.description||`Free online ${name.toLowerCase()} tool. Runs in your browser, no sign-up and no upload.`).slice(0,155);
- const url=`${base}/${slug}`; urls.push(url);
+ const url=`${base}/${slug}/`; urls.push(url);
  let html=shell.replace(/<title>.*?<\/title>/,`<title>${esc(title)}</title>`)
   .replace(/(<meta name="description" content=")[^"]*(")/,`$1${esc(desc)}$2`)
   .replace(/(<link rel="canonical" href=")[^"]*(")/,`$1${url}$2`)
@@ -34,15 +34,15 @@ for(const slug of paths.sort()){
 }
 // about + 404
 fs.mkdirSync(path.join(dist,'about'),{recursive:true});
-fs.writeFileSync(path.join(dist,'about','index.html'),shell.replace(/<title>.*?<\/title>/,'<title>About - Kix Dev Tools</title>').replace(/(<link rel="canonical" href=")[^"]*(")/,`$1${base}/about$2`));
+fs.writeFileSync(path.join(dist,'about','index.html'),shell.replace(/<title>.*?<\/title>/,'<title>About - Kix Dev Tools</title>').replace(/(<link rel="canonical" href=")[^"]*(")/,`$1${base}/about/$2`));
 fs.writeFileSync(path.join(dist,'404.html'),shell.replace(/<title>.*?<\/title>/,'<title>Page not found - Kix Dev Tools</title>').replace('</head>','<meta name="robots" content="noindex" /></head>'));
 // guides
 const gsrc=fs.readFileSync('src/pages/guides.data.ts','utf8');
 const guides=[...gsrc.matchAll(/slug: '([^']+)',\s*title: '([^']+)',\s*description: '([^']+)',\s*date: '([^']+)',[\s\S]*?body: `([\s\S]*?)`,\n  \}/g)].map(m=>({slug:m[1],title:m[2],desc:m[3],date:m[4],body:m[5]}));
-urls.push(`${base}/guides`);
+urls.push(`${base}/guides/`);
 fs.mkdirSync(path.join(dist,'guides'),{recursive:true});
-fs.writeFileSync(path.join(dist,'guides','index.html'),shell.replace(/<title>.*?<\/title>/,'<title>Guides - Kix Dev Tools</title>').replace(/(<link rel="canonical" href=")[^"]*(")/,`$1${base}/guides$2`).replace('<div id="app"></div>',`<div id="app"></div><noscript><h1>Guides</h1>${guides.map(g=>`<p><a href="/guides/${g.slug}">${esc(g.title)}</a> - ${esc(g.desc)}</p>`).join('')}</noscript>`));
-for(const g of guides){const url=`${base}/guides/${g.slug}`;urls.push(url);
+fs.writeFileSync(path.join(dist,'guides','index.html'),shell.replace(/<title>.*?<\/title>/,'<title>Guides - Kix Dev Tools</title>').replace(/(<link rel="canonical" href=")[^"]*(")/,`$1${base}/guides/$2`).replace('<div id="app"></div>',`<div id="app"></div><noscript><h1>Guides</h1>${guides.map(g=>`<p><a href="/guides/${g.slug}">${esc(g.title)}</a> - ${esc(g.desc)}</p>`).join('')}</noscript>`));
+for(const g of guides){const url=`${base}/guides/${g.slug}/`;urls.push(url);
  const html=shell.replace(/<title>.*?<\/title>/,`<title>${esc(g.title)} | Kix Dev Tools</title>`)
   .replace(/(<meta name="description" content=")[^"]*(")/,`$1${esc(g.desc)}$2`)
   .replace(/(<link rel="canonical" href=")[^"]*(")/,`$1${url}$2`)

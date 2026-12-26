@@ -29,21 +29,28 @@ home:
     mode: 'Перемикання темного/світлого режиму'
 about:
   content: >
-    # Про Kix Dev Tools
+    # About Kix Dev Tools
 
-    Цей чудовий вебсайт, створений з ❤ Corentin Thomasset, агрегує корисні інструменти для розробників і людей, які працюють в сфері IT. Якщо вам це корисно, будь ласка, поділіться цим з людьми, які, на вашу думку, також можуть знайти його корисним, і не забудьте додати його до закладок у вашій панелі швидкого доступу!
+    Kix Dev Tools is a free toolbox for developers and IT folks, built and maintained by jkf from [AI星码](https://aixmb.com/). It collects 86 everyday tools - JSON formatting, Base64, JWT decoding, hash and UUID generation, regex testing and more - in one place, so you stop hunting through bookmarks for a one-off converter.
 
-    Kix Dev Tools є відкритим програмним забезпеченням (під ліцензією GPL-3.0) і безкоштовним, і завжди буде таким, але мені коштує гроші для хостингу і продовження доменного імені. Якщо ви хочете підтримати мою роботу і підтримати мене у додаванні нових інструментів, розгляньте можливість підтримки, [KixTools](https://aixmb.cn/).
+    Everything runs locally in your browser. Your data is never uploaded to a server, there is no sign-up, and every tool is free to use. Bookmark the tools you reach for often and they will be one click away next time.
 
-    ## Технології
+    ## More from the same workshop
 
-    Kix Dev Tools виконаний на Vue.js (Vue 3) з використанням бібліотеки компонентів Naive UI і розгортаний за допомогою Vercel. У деяких інструментах використовуються сторонні відкриті бібліотеки, повний список яких ви можете знайти в файлі [package.json](https://github.com/aixmbcom/it-tools/blob/main/package.json) репозиторію.
+    - [All Kix sites](https://aixmb.cn/) - the full directory of our tools
+    - [KixPDF](https://pdf.kixtools.com/) - merge, split and convert PDF files online
+    - [KixConvert](https://kixconvert.com/) - convert video and audio in your browser
+    - [AI星码 blog](https://aixmb.com/) - practical guides and tool round-ups
 
-    ## Знайшли баг? Відсутній інструмент?
+    ## How it is built
 
-    Якщо вам потрібен інструмент, якого наразі немає тут, і ви вважаєте, що він може бути корисним, ви можете подати запит на додавання функції в [розділі проблем](https://github.com/aixmbcom/it-tools/issues/new) у репозиторії GitHub.
+    The site is a Vue 3 single-page app; each tool also gets its own static page so search engines and bookmarks land in the right place. New guides are added in the [Guides](/guides/) section.
 
-    А якщо ви знайшли баг або щось не працює, як очікувалося, будь ласка, подайте звіт про баг в [розділі проблем](https://github.com/aixmbcom/it-tools/issues/new) у репозиторії GitHub.
+    ## Found a bug? A tool is missing?
+
+    Tell us in the [issues section](https://github.com/aixmbcom/it-tools/issues/new) of the GitHub repository - feature requests and bug reports are both welcome.
+
+    Kix Dev Tools is free and open source under the GPL-3.0 license, based on the original open-source work of Corentin Thomasset.
 
 404:
   notFound: '404 Сторінка не знайдена'

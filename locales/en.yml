@@ -31,19 +31,26 @@ about:
   content: >
     # About Kix Dev Tools
 
-    This wonderful website, made with ❤ by Corentin Thomasset , aggregates useful tools for developer and people working in IT. If you find it useful, please feel free to share it to people you think may find it useful too and don't forget to bookmark it in your shortcut bar!
+    Kix Dev Tools is a free toolbox for developers and IT folks, built and maintained by jkf from [AI星码](https://aixmb.com/). It collects 86 everyday tools - JSON formatting, Base64, JWT decoding, hash and UUID generation, regex testing and more - in one place, so you stop hunting through bookmarks for a one-off converter.
 
-    Kix Dev Tools is open-source (under the GPL-3.0 license) and free, and will always be, but it costs me money to host and renew the domain name. If you want to support my work, and encourage me to add more tools, please consider supporting by [KixTools](https://aixmb.cn/).
+    Everything runs locally in your browser. Your data is never uploaded to a server, there is no sign-up, and every tool is free to use. Bookmark the tools you reach for often and they will be one click away next time.
 
-    ## Technologies
+    ## More from the same workshop
 
-    Kix Dev Tools is made in Vue.js (Vue 3) with the the Naive UI component library and is hosted and continuously deployed by Vercel. Third-party open-source libraries are used in some tools, you may find the complete list in the [package.json](https://github.com/aixmbcom/it-tools/blob/main/package.json) file of the repository.
+    - [All Kix sites](https://aixmb.cn/) - the full directory of our tools
+    - [KixPDF](https://pdf.kixtools.com/) - merge, split and convert PDF files online
+    - [KixConvert](https://kixconvert.com/) - convert video and audio in your browser
+    - [AI星码 blog](https://aixmb.com/) - practical guides and tool round-ups
+
+    ## How it is built
+
+    The site is a Vue 3 single-page app; each tool also gets its own static page so search engines and bookmarks land in the right place. New guides are added in the [Guides](/guides/) section.
 
     ## Found a bug? A tool is missing?
 
-    If you need a tool that is currently not present here, and you think can be useful, you are welcome to submit a feature request in the [issues section](https://github.com/aixmbcom/it-tools/issues/new) in the GitHub repository.
+    Tell us in the [issues section](https://github.com/aixmbcom/it-tools/issues/new) of the GitHub repository - feature requests and bug reports are both welcome.
 
-    And if you found a bug, or something doesn't work as expected, please file a bug report in the [issues section](https://github.com/aixmbcom/it-tools/issues/new) in the GitHub repository.
+    Kix Dev Tools is free and open source under the GPL-3.0 license, based on the original open-source work of Corentin Thomasset.
 
 404:
   notFound: '404 Not Found'
@@ -73,15 +80,15 @@ tools:
 
   password-strength-analyser:
     title: Password strength analyser
-    description: Discover the strength of your password with this client-side-only password strength analyser and crack time estimation tool.
+    description: Type a password locally to see how resistant it looks and roughly how long brute-force cracking might take.
 
   chronometer:
     title: Chronometer
-    description: Monitor the duration of a thing. Basically a chronometer with simple chronometer features.
+    description: Start, pause, and reset a simple stopwatch in your browser whenever you need to time a task precisely.
 
   token-generator:
     title: Token generator
-    description: Generate random string with the chars you want, uppercase or lowercase letters, numbers and/or symbols.
+    description: Random tokens take shape from your chosen mix of uppercase, lowercase, digits, and symbols at any specified length.
 
     uppercase: Uppercase (ABC...)
     lowercase: Lowercase (abc...)
@@ -95,300 +102,300 @@ tools:
       refresh: Refresh
   percentage-calculator:
     title: Percentage calculator
-    description: Easily calculate percentages from a value to another value, or from a percentage to a value.
+    description: Work out percentage increases, decreases, proportions, and final values from two numbers without reaching for a spreadsheet formula.
 
   svg-placeholder-generator:
     title: SVG placeholder generator
-    description: Generate svg images to use as a placeholder in your applications.
+    description: For unfinished layouts, produce lightweight SVG placeholder images with dimensions and colors matched to the space they fill.
 
   json-to-csv:
     title: JSON to CSV
-    description: Convert JSON to CSV with automatic header detection.
+    description: Paste JSON data and download a tidy CSV table, with column headers picked up automatically from your objects.
 
   camera-recorder:
     title: Camera recorder
-    description: Take a picture or record a video from your webcam or camera.
+    description: Use your webcam or connected camera to snap photos and record short videos directly inside the browser tab.
 
   keycode-info:
     title: Keycode info
-    description: Find the javascript keycode, code, location and modifiers of any pressed key.
+    description: Press any key to reveal its JavaScript keycode, code, location, and modifier details for handling keyboard events reliably.
 
   emoji-picker:
     title: Emoji picker
-    description: Copy and paste emojis easily and get the unicode and code points value of each emoji.
+    description: Find an emoji quickly, copy it with one click, and see its Unicode and code point values alongside.
 
   color-converter:
     title: Color converter
-    description: Convert color between the different formats (hex, rgb, hsl and css name)
+    description: A color entered as HEX, RGB, HSL, or a CSS name instantly appears in every other format alongside a preview.
 
   bcrypt:
     title: Bcrypt
-    description: Hash and compare text string using bcrypt. Bcrypt is a password-hashing function based on the Blowfish cipher.
+    description: Hash passwords with bcrypt, the Blowfish-based algorithm, or check a plain-text candidate against an existing bcrypt hash.
 
   crontab-generator:
     title: Crontab generator
-    description: Validate and generate crontab and get the human-readable description of the cron schedule.
+    description: Build cron expressions step by step, validate existing schedules, and read a plain-English explanation of when they run.
 
   http-status-codes:
     title: HTTP status codes
-    description: The list of all HTTP status codes, their name, and their meaning.
+    description: Look up what each HTTP status code means, from successful responses and redirects to client and server errors.
 
   sql-prettify:
     title: SQL prettify and format
-    description: Format and prettify your SQL queries online (it supports various SQL dialects).
+    description: Reindent tangled SQL into readable queries, choosing formatting rules that match the dialect your database actually speaks.
 
   benchmark-builder:
     title: Benchmark builder
-    description: Easily compare execution time of tasks with this very simple online benchmark builder.
+    description: Time several tasks side by side and compare how long each one takes across repeated benchmark runs.
 
   git-memo:
     title: Git cheatsheet
-    description: Git is a decentralized version management software. With this cheatsheet, you will have quick access to the most common git commands.
+    description: Keep everyday Git commands close at hand, covering repositories, branches, commits, remotes, history, and undoing mistakes safely.
 
   slugify-string:
     title: Slugify string
-    description: Make a string url, filename and id safe.
+    description: Turn titles and messy phrases into clean slugs that work safely in URLs, filenames, and HTML identifiers.
 
   encryption:
     title: Encrypt / decrypt text
-    description: Encrypt clear text and decrypt ciphertext using crypto algorithms like AES, TripleDES, Rabbit or RC4.
+    description: Scramble plain text with AES, TripleDES, Rabbit, or RC4, then reverse the ciphertext back whenever you hold the key.
 
   random-port-generator:
     title: Random port generator
-    description: Generate random port numbers outside of the range of "known" ports (0-1023).
+    description: Local development servers need ports too; pick a random number safely above the well-known 0-1023 reserved range.
 
   yaml-prettify:
     title: YAML prettify and format
-    description: Prettify your YAML string into a friendly, human-readable format.
+    description: Untangle compact or inconsistently indented YAML into a clean, consistently formatted document that is easier to review.
 
   eta-calculator:
     title: ETA calculator
-    description: An ETA (Estimated Time of Arrival) calculator to determine the approximate end time of a task, for example, the end time and duration of a file download.
+    description: Estimate when a download or long-running job should finish from its total size, progress so far, and elapsed time.
 
   roman-numeral-converter:
     title: Roman numeral converter
-    description: Convert Roman numerals to numbers and convert numbers to Roman numerals.
+    description: Swap between Arabic numbers and Roman numerals in either direction, useful for outlines, dates, and chapter numbering.
 
   hmac-generator:
     title: Hmac generator
-    description: Computes a hash-based message authentication code (HMAC) using a secret key and your favorite hashing function.
+    description: Produce an HMAC signature from a message and secret key using the hashing algorithm your integration requires.
 
   bip39-generator:
     title: BIP39 passphrase generator
-    description: Generate a BIP39 passphrase from an existing or random mnemonic, or get the mnemonic from the passphrase.
+    description: Derive a BIP39 passphrase from a mnemonic phrase, generate a fresh mnemonic, or work back from passphrase to words.
 
   base64-file-converter:
     title: Base64 file converter
-    description: Convert a string, file, or image into its base64 representation.
+    description: Encode files, images, or text as Base64 strings ready to embed in HTML, CSS, JSON, or API payloads.
 
   list-converter:
     title: List converter
-    description: This tool can process column-based data and apply various changes (transpose, add prefix and suffix, reverse list, sort list, lowercase values, truncate values) to each row.
+    description: Reshape column-style lists by transposing, sorting, reversing, truncating, changing case, or adding prefixes and suffixes to every row.
 
   base64-string-converter:
     title: Base64 string encoder/decoder
-    description: Simply encode and decode strings into their base64 representation.
+    description: Ordinary text becomes Base64 here, and Base64 strings decode back into readable text, all inside your browser.
 
   toml-to-yaml:
     title: TOML to YAML
-    description: Parse and convert TOML to YAML.
+    description: Feed in TOML configuration and receive equivalent YAML, preserving your keys, values, and nested structure during conversion.
 
   math-evaluator:
     title: Math evaluator
-    description: A calculator for evaluating mathematical expressions. You can use functions like sqrt, cos, sin, abs, etc.
+    description: Evaluate expressions with arithmetic, powers, roots, trigonometry, and constants, much like a scientific calculator for quick checks.
 
   json-to-yaml-converter:
     title: JSON to YAML converter
-    description: Simply convert JSON to YAML with this online live converter.
+    description: As you type JSON on one side, clean YAML appears on the other, updating live with every edit.
 
   url-parser:
     title: URL parser
-    description: Parse a URL into its separate constituent parts (protocol, origin, params, port, username-password, ...)
+    description: Break a URL apart into protocol, host, port, path, query parameters, and credentials so each piece is easy to inspect.
 
   iban-validator-and-parser:
     title: IBAN validator and parser
-    description: Validate and parse IBAN numbers. Check if an IBAN is valid and get the country, BBAN, if it is a QR-IBAN and the IBAN friendly format.
+    description: Check whether an IBAN is valid and uncover its country, BBAN details, QR-IBAN status, and neatly spaced format.
 
   user-agent-parser:
     title: User-agent parser
-    description: Detect and parse Browser, Engine, OS, CPU, and Device type/model from an user-agent string.
+    description: Paste a user-agent string to identify the browser, rendering engine, operating system, CPU architecture, and device behind it.
 
   numeronym-generator:
     title: Numeronym generator
-    description: A numeronym is a word where a number is used to form an abbreviation. For example, "i18n" is a numeronym of "internationalization" where 18 stands for the number of letters between the first i and the last n in the word.
+    description: Shorten long words into numeronyms like i18n, where the middle letters collapse into a count between first and last.
 
   case-converter:
     title: Case converter
-    description: Transform the case of a string and choose between different formats
+    description: Uppercase, lowercase, camelCase, PascalCase, snake_case, kebab-case, and more styles are one click away for any string you paste.
 
   html-entities:
     title: Escape HTML entities
-    description: Escape or unescape HTML entities (replace characters like <,>, &, " and \' with their HTML version)
+    description: Angle brackets, ampersands, quotes, and similar characters become HTML entities, while escaped entities return to plain characters.
 
   json-prettify:
     title: JSON prettify and format
-    description: Prettify your JSON string into a friendly, human-readable format.
+    description: Drop in cramped JSON and get back an indented, syntax-friendly version that makes nested objects far easier to scan.
 
   docker-run-to-docker-compose-converter:
     title: Docker run to Docker compose converter
-    description: Transforms "docker run" commands into docker-compose files!
+    description: Translate a docker run command into an equivalent docker-compose YAML service definition you can save and reuse.
 
   mac-address-lookup:
     title: MAC address lookup
-    description: Find the vendor and manufacturer of a device by its MAC address.
+    description: Enter a MAC address to identify which vendor or manufacturer was assigned that hardware address block originally.
 
   mime-types:
     title: MIME types
-    description: Convert MIME types to file extensions and vice-versa.
+    description: Match file extensions to their MIME types, or start from a MIME type and find matching extensions.
 
   toml-to-json:
     title: TOML to JSON
-    description: Parse and convert TOML to JSON.
+    description: TOML configuration data becomes JSON here, sparing you manual fixes to brackets, quotes, and nested table structure.
 
   lorem-ipsum-generator:
     title: Lorem ipsum generator
-    description: Lorem ipsum is a placeholder text commonly used to demonstrate the visual form of a document or a typeface without relying on meaningful content
+    description: Generate filler paragraphs, sentences, or words for design mockups when real copy is not ready yet.
 
   qrcode-generator:
     title: QR Code generator
-    description: Generate and download a QR code for a URL (or just plain text), and customize the background and foreground colors.
+    description: Create downloadable QR codes for links or plain text, with foreground and background colors you can customize.
 
   wifi-qrcode-generator:
     title: WiFi QR Code generator
-    description: Generate and download QR codes for quick connections to WiFi networks.
+    description: Make a QR code guests can scan to join your Wi-Fi network without typing the password manually.
 
   xml-formatter:
     title: XML formatter
-    description: Prettify your XML string into a friendly, human-readable format.
+    description: Reformat dense XML with consistent indentation so elements, attributes, and nesting levels become much easier to follow.
 
   temperature-converter:
     title: Temperature converter
-    description: Degrees temperature conversions for Kelvin, Celsius, Fahrenheit, Rankine, Delisle, Newton, Réaumur, and Rømer.
+    description: Switch temperatures among Celsius, Fahrenheit, Kelvin, Rankine, Delisle, Newton, Réaumur, and Rømer scales with instant converted values.
 
   chmod-calculator:
     title: Chmod calculator
-    description: Compute your chmod permissions and commands with this online chmod calculator.
+    description: Toggle read, write, and execute permissions for owner, group, and others to build the matching chmod command.
 
   rsa-key-pair-generator:
     title: RSA key pair generator
-    description: Generate a new random RSA private and public pem certificate key pair.
+    description: Create a fresh RSA public and private key pair in PEM format for signing, encryption, or testing integrations.
 
   html-wysiwyg-editor:
     title: HTML WYSIWYG editor
-    description: Online, feature-rich WYSIWYG HTML editor which generates the source code of the content immediately.
+    description: Edit formatted content visually and watch the corresponding HTML source update immediately, ready to copy into your project.
 
   yaml-to-toml:
     title: YAML to TOML
-    description: Parse and convert YAML to TOML.
+    description: Rewrite YAML documents as TOML, carrying nested mappings and values across into configuration-friendly table syntax automatically.
 
   mac-address-generator:
     title: MAC address generator
-    description: Enter the quantity and prefix. MAC addresses will be generated in your chosen case (uppercase or lowercase)
+    description: Batches of MAC addresses, built from your preferred prefix and letter case, help test networks, devices, and inventories.
 
   json-diff:
     title: JSON diff
-    description: Compare two JSON objects and get the differences between them.
+    description: Place two JSON documents side by side and highlight which keys or values were added, removed, or changed.
 
   jwt-parser:
     title: JWT parser
-    description: Parse and decode your JSON Web Token (jwt) and display its content.
+    description: Decode a JSON Web Token locally to inspect its header, payload claims, expiry, and other embedded fields.
 
   date-converter:
     title: Date-time converter
-    description: Convert date and time into the various different formats
+    description: Timestamps and calendar dates switch between Unix time, ISO and RFC strings, UTC, Mongo ObjectIDs, and Excel values.
 
   phone-parser-and-formatter:
     title: Phone parser and formatter
-    description: Parse, validate and format phone numbers. Get information about the phone number, like the country code, type, etc.
+    description: Phone numbers get checked for validity, country, and line type, then formatted consistently ready for display anywhere.
 
   ipv4-subnet-calculator:
     title: IPv4 subnet calculator
-    description: Parse your IPv4 CIDR blocks and get all the info you need about your subnet.
+    description: An IPv4 CIDR block reveals its network and broadcast addresses, usable hosts, netmask, and full address range.
 
   og-meta-generator:
     title: Open graph meta generator
-    description: Generate open-graph and socials HTML meta tags for your website.
+    description: Assemble Open Graph and social sharing meta tags so links preview nicely when posted to social platforms.
 
   ipv6-ula-generator:
     title: IPv6 ULA generator
-    description: Generate your own local, non-routable IP addresses for your network according to RFC4193.
+    description: Private internal networks get RFC 4193 unique local IPv6 addresses here, designed never to route over the public internet.
 
   hash-text:
     title: Hash text
-    description: 'Hash a text string using the function you need : MD5, SHA1, SHA256, SHA224, SHA512, SHA384, SHA3 or RIPEMD160'
+    description: Fingerprint text with MD5, SHA-1, SHA-256, SHA-512, SHA3, RIPEMD-160, and other supported hash algorithms instantly in your browser.
 
   json-to-toml:
     title: JSON to TOML
-    description: Parse and convert JSON to TOML.
+    description: JSON data goes in and TOML configuration syntax comes out, with nested objects and values carried across automatically.
 
   device-information:
     title: Device information
-    description: Get information about your current device (screen size, pixel-ratio, user agent, ...)
+    description: Your browser reveals this device at a glance, including screen dimensions, pixel ratio, and the full user agent string.
 
   pdf-signature-checker:
     title: PDF signature checker
-    description: Verify the signatures of a PDF file. A signed PDF file contains one or more signatures that may be used to determine whether the contents of the file have been altered since the file was signed.
+    description: Embedded signatures in a PDF reveal whether its contents were altered after signing originally took place.
 
   json-minify:
     title: JSON minify
-    description: Minify and compress your JSON by removing unnecessary whitespace.
+    description: Strip unnecessary whitespace from JSON to shrink payloads before sending, storing, or embedding them in other files.
 
   ulid-generator:
     title: ULID generator
-    description: Generate random Universally Unique Lexicographically Sortable Identifier (ULID).
+    description: Generate sortable ULIDs that combine a timestamp with randomness, useful when database identifiers should stay roughly chronological.
 
   string-obfuscator:
     title: String obfuscator
-    description: Obfuscate a string (like a secret, an IBAN, or a token) to make it shareable and identifiable without revealing its content.
+    description: Mask secrets, tokens, or IBANs so you can share a recognizable reference without exposing the full value.
 
   base-converter:
     title: Integer base converter
-    description: Convert a number between different bases (decimal, hexadecimal, binary, octal, base64, ...)
+    description: Move integers between decimal, hexadecimal, binary, octal, base64, and other bases without doing the arithmetic by hand.
 
   yaml-to-json-converter:
     title: YAML to JSON converter
-    description: Simply convert YAML to JSON with this online live converter.
+    description: Convert YAML configuration into JSON data structures ready for APIs, scripts, and tools that expect JSON input.
 
   uuid-generator:
     title: UUIDs generator
-    description: A Universally Unique Identifier (UUID) is a 128-bit number used to identify information in computer systems. The number of possible UUIDs is 16^32, which is 2^128 or about 3.4x10^38 (which is a lot!).
+    description: Random UUIDs, those 128-bit identifiers used as unique keys, help records avoid colliding across distributed software systems.
 
   ipv4-address-converter:
     title: IPv4 address converter
-    description: Convert an IP address into decimal, binary, hexadecimal, or even an IPv6 representation of it.
+    description: Decimal, binary, hexadecimal, and IPv6-mapped notations are all available views of the same IPv4 address for debugging.
 
   text-statistics:
     title: Text statistics
-    description: Get information about a text, the number of characters, the number of words, its size in bytes, ...
+    description: Count characters, words, and lines in a passage, then check its byte size to gauge length quickly.
 
   text-to-nato-alphabet:
     title: Text to NATO alphabet
-    description: Transform text into the NATO phonetic alphabet for oral transmission.
+    description: Spell words out with the NATO phonetic alphabet, turning letters into Alfa, Bravo, Charlie, and so on.
 
   basic-auth-generator:
     title: Basic auth generator
-    description: Generate a base64 basic auth header from a username and password.
+    description: Build the Base64 Authorization header value for HTTP Basic authentication from a username and password pair.
 
   text-to-unicode:
     title: Text to Unicode
-    description: Parse and convert text to unicode and vice-versa
+    description: See characters as Unicode code points, or turn Unicode values back into readable text whenever encoded data needs decoding.
 
   ipv4-range-expander:
     title: IPv4 range expander
-    description: Given a start and an end IPv4 address, this tool calculates a valid IPv4 subnet along with its CIDR notation.
+    description: From a starting and ending IPv4 address, work out a valid subnet and the CIDR notation describing it.
 
   text-diff:
     title: Text diff
-    description: Compare two texts and see the differences between them.
+    description: Compare two passages line by line and highlight insertions, deletions, and edits so changes stand out clearly.
 
   otp-generator:
     title: OTP code generator
-    description: Generate and validate time-based OTP (one time password) for multi-factor authentication.
+    description: Time-based one-time passwords for multi-factor authentication can be generated and verified here from a shared secret key.
 
   url-encoder:
     title: Encode/decode URL-formatted strings
-    description: Encode text to URL-encoded format (also known as "percent-encoded"), or decode from it.
+    description: Percent-encode text so special characters travel safely inside URLs, or decode an encoded string back to plain text.
 
   text-to-binary:
     title: Text to ASCII binary
-    description: Convert text to its ASCII binary representation and vice-versa.
+    description: Translate text into ASCII binary bytes and back, showing each character as eight ones and zeros.

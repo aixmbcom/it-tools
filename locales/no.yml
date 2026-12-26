@@ -29,21 +29,28 @@ home:
     mode: 'Veksle mørk/lys modus'
 about:
   content: >
-    # Om Kix Dev Tools
+    # About Kix Dev Tools
 
-    Denne vidunderlige nettsiden, laget med ❤ av Corentin Thomasset , sammenstiller nyttige verktøy for utviklere og folk som jobber innen IT. Hvis du finner dette nyttig, Del det gjerne med andre som du tror kan få nytte av dette, og ikke glem å lage et bokmerke!
+    Kix Dev Tools is a free toolbox for developers and IT folks, built and maintained by jkf from [AI星码](https://aixmb.com/). It collects 86 everyday tools - JSON formatting, Base64, JWT decoding, hash and UUID generation, regex testing and more - in one place, so you stop hunting through bookmarks for a one-off converter.
 
-    Kix Dev Tools er åpen kildekode (under GPL-3.0 lisensen) og gratis, og det vil det alltid være, men det koster å drifte og å fornye domenet. Hvis du ønsker å støtte arbeidet mitt, og motivere meg til å legge til flere verktøy, gjerne støtt meg ved å [KixTools](https://aixmb.cn/).
+    Everything runs locally in your browser. Your data is never uploaded to a server, there is no sign-up, and every tool is free to use. Bookmark the tools you reach for often and they will be one click away next time.
 
-    ## Teknologier
+    ## More from the same workshop
 
-    Kix Dev Tools er laget i Vue.js (Vue 3) med Naive UI komponent bibliotektet og er hosted og kontinuerlig deployet av Vercel. Tredjeparts åpen-kildekode biblioteker er brukt i noen verktøy, du kan finne den komplette listen i [package.json](https://github.com/aixmbcom/it-tools/blob/main/package.json) filen i depoet.
+    - [All Kix sites](https://aixmb.cn/) - the full directory of our tools
+    - [KixPDF](https://pdf.kixtools.com/) - merge, split and convert PDF files online
+    - [KixConvert](https://kixconvert.com/) - convert video and audio in your browser
+    - [AI星码 blog](https://aixmb.com/) - practical guides and tool round-ups
 
-    ## Funnet en feil? Et verktøy som mangler?
+    ## How it is built
 
-    Hvis du trenger et verktøy som foreløpig ikke er tilgjengelig her, og du tenker det kan være nyttig for andre, så er du velkommen til å legge til en funksjonsforespørsel i [problem seksjonen](https://github.com/aixmbcom/it-tools/issues/new) i github-depotet.
+    The site is a Vue 3 single-page app; each tool also gets its own static page so search engines and bookmarks land in the right place. New guides are added in the [Guides](/guides/) section.
 
-    Og hvis du har funnet en feil, eller noe ikke oppfører seg som forventet, vennligst send inn en feilrapport i [problem seksjonen](https://github.com/aixmbcom/it-tools/issues/new) i github-depotet.
+    ## Found a bug? A tool is missing?
+
+    Tell us in the [issues section](https://github.com/aixmbcom/it-tools/issues/new) of the GitHub repository - feature requests and bug reports are both welcome.
+
+    Kix Dev Tools is free and open source under the GPL-3.0 license, based on the original open-source work of Corentin Thomasset.
 
 404:
   notFound: '404 ikke funnet'

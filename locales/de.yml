@@ -36,41 +36,29 @@ home:
     mode: Wechseln zwischen dunklem/hellem Modus
 about:
   content: >
-    # Über Kix Dev Tools
+    # About Kix Dev Tools
 
-    Diese wunderbare Website, erstellt mit ❤ von Corentin Thomasset, sammelt nützliche Tools für
-    Entwickler und Menschen, die in der IT arbeiten. Wenn du sie nützlich
-    findest, teile sie gerne mit Personen, von denen du denkst, dass sie sie
-    ebenfalls nützlich finden könnten, und vergiss nicht, sie in deiner
-    Lesezeichenleiste zu speichern!
+    Kix Dev Tools is a free toolbox for developers and IT folks, built and maintained by jkf from [AI星码](https://aixmb.com/). It collects 86 everyday tools - JSON formatting, Base64, JWT decoding, hash and UUID generation, regex testing and more - in one place, so you stop hunting through bookmarks for a one-off converter.
 
-    Kix Dev Tools ist Open Source (unter der GPL-3.0-Lizenz) und kostenlos und wird es
-    immer sein, aber es kostet mich Geld, die Website zu hosten und den
-    Domainnamen zu erneuern. Wenn du meine Arbeit unterstützen möchtest und mich
-    ermutigen möchtest, mehr Tools hinzuzufügen, überlege bitte, mich durch
-    [KixTools](https://aixmb.cn/) zu unterstützen.
+    Everything runs locally in your browser. Your data is never uploaded to a server, there is no sign-up, and every tool is free to use. Bookmark the tools you reach for often and they will be one click away next time.
 
-    ## Technologien
+    ## More from the same workshop
 
-    Kix Dev Tools wurde mit Vue.js (Vue 3) und der Naive UI-Komponentenbibliothek
-    erstellt und wird von Vercel gehostet und kontinuierlich bereitgestellt. In
-    einigen Tools werden Drittanbieter-Open-Source-Bibliotheken verwendet. Du
-    findest die vollständige Liste in der
-    [package.json](https://github.com/aixmbcom/it-tools/blob/main/package.json)-Datei
-    des Repositorys.
+    - [All Kix sites](https://aixmb.cn/) - the full directory of our tools
+    - [KixPDF](https://pdf.kixtools.com/) - merge, split and convert PDF files online
+    - [KixConvert](https://kixconvert.com/) - convert video and audio in your browser
+    - [AI星码 blog](https://aixmb.com/) - practical guides and tool round-ups
 
-    ## Einen Fehler gefunden? Ein Tool fehlt?
+    ## How it is built
 
-    Wenn du ein Tool benötigst, das hier noch nicht vorhanden ist, und du
-    denkst, dass es nützlich sein könnte, bist du herzlich eingeladen, einen
-    Feature-Request im
-    [Issues-Bereich](https://github.com/aixmbcom/it-tools/issues/new)
-    im GitHub-Repository einzureichen.
+    The site is a Vue 3 single-page app; each tool also gets its own static page so search engines and bookmarks land in the right place. New guides are added in the [Guides](/guides/) section.
 
-    Und wenn du einen Fehler gefunden hast oder etwas nicht wie erwartet
-    funktioniert, melde bitte einen Fehler im
-    [Issues-Bereich](https://github.com/aixmbcom/it-tools/issues/new)
-    im GitHub-Repository.
+    ## Found a bug? A tool is missing?
+
+    Tell us in the [issues section](https://github.com/aixmbcom/it-tools/issues/new) of the GitHub repository - feature requests and bug reports are both welcome.
+
+    Kix Dev Tools is free and open source under the GPL-3.0 license, based on the original open-source work of Corentin Thomasset.
+
 favoriteButton:
   remove: Aus Favoriten entfernen
   add: Zu Favoriten hinzufügen
