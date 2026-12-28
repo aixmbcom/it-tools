@@ -31,7 +31,7 @@ about:
   content: >
     # About Kix Dev Tools
 
-    Kix Dev Tools is a free toolbox for developers and IT folks, built and maintained by jkf from [AI星码](https://aixmb.com/). It collects 86 everyday tools - JSON formatting, Base64, JWT decoding, hash and UUID generation, regex testing and more - in one place, so you stop hunting through bookmarks for a one-off converter.
+    Kix Dev Tools is a free toolbox for developers and IT folks, built and maintained by [AI星码](https://aixmb.com/). It collects 86 everyday tools - JSON formatting, Base64, JWT decoding, hash and UUID generation, regex testing and more - in one place, so you stop hunting through bookmarks for a one-off converter.
 
     Everything runs locally in your browser. Your data is never uploaded to a server, there is no sign-up, and every tool is free to use. Bookmark the tools you reach for often and they will be one click away next time.
 

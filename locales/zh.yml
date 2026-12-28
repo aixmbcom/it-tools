@@ -31,7 +31,7 @@ about:
   content: >
     # 关于 Kix Dev Tools
 
-    Kix Dev Tools 是站长 jkf（[AI星码](https://aixmb.com/)）做的免费开发者工具箱，把 86 个日常小工具收在一起：JSON 格式化、Base64、JWT 解析、哈希和 UUID 生成、正则测试等等，不用再为一个小转换到处翻收藏夹。
+    Kix Dev Tools 是 [AI星码](https://aixmb.com/) 做的免费开发者工具箱，把 86 个日常小工具收在一起：JSON 格式化、Base64、JWT 解析、哈希和 UUID 生成、正则测试等等，不用再为一个小转换到处翻收藏夹。
 
     所有工具都在你的浏览器本地运行，数据不上传服务器，不用注册，全部免费。常用的工具可以收藏起来，下次一键打开。
 

@@ -1,6 +1,6 @@
 # Kix Dev Tools
 
-Free online developer tools, maintained by jkf from [AI星码](https://aixmb.com/).
+Free online developer tools, maintained by [AI星码](https://aixmb.com/).
 Live at [tools.kixtools.com](https://tools.kixtools.com/).
 
 86 everyday tools - JSON formatting, Base64, JWT decoding, hash and UUID

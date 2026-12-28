@@ -1,4 +1,5 @@
-# IT Tools 开发者工具箱
-> 免费在线开发者工具集合，包含编码转换、加密哈希、JSON 处理、颜色、网络等 80 多个实用小工具。
-- 首页: https://tools.kixtools.com/
-- 站点地图: https://tools.kixtools.com/sitemap.xml
+# Kix Dev Tools
+> Free online developer tools that run in your browser: JSON, Base64, UUID, JWT, hash, regex and more. No sign-up, no upload.
+- Home: https://tools.kixtools.com/
+- Guides: https://tools.kixtools.com/guides/
+- Sitemap: https://tools.kixtools.com/sitemap.xml

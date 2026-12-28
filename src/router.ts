@@ -36,6 +36,12 @@ const router = createRouter({
       name: 'guide',
       component: () => import('./pages/Guide.page.vue'),
     },
+    ...['privacy', 'terms', 'contact', 'cookies'].map(slug => ({
+      path: `/${slug}`,
+      name: slug,
+      component: () => import('./pages/Legal.page.vue'),
+      meta: { legalSlug: slug },
+    })),
     {
       path: '/about',
       name: 'about',

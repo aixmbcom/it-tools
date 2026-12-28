@@ -67,10 +67,18 @@ const tools = computed<ToolCategory[]>(() => [
           </div>
           <div>
             © {{ new Date().getFullYear() }}
-            <c-link target="_blank" rel="noopener" href="https://kixtools.com/">
-              KixTools
+            <c-link target="_blank" rel="noopener" href="https://aixmb.com/">
+              AI星码
             </c-link>
           </div>
+          <nav class="footer-links" aria-label="Site">
+            <RouterLink to="/about">About</RouterLink>
+            <RouterLink to="/guides">Guides</RouterLink>
+            <RouterLink to="/privacy">Privacy</RouterLink>
+            <RouterLink to="/terms">Terms</RouterLink>
+            <RouterLink to="/contact">Contact</RouterLink>
+            <RouterLink to="/cookies">Cookies</RouterLink>
+          </nav>
         </div>
       </div>
     </template>
@@ -151,6 +159,9 @@ const tools = computed<ToolCategory[]>(() => [
   }
 }
 
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin-top:10px;font-size:13px}
+.footer-links a{color:inherit;text-decoration:none}
+.footer-links a:hover{text-decoration:underline}
 .footer {
   text-align: center;
   color: #838587;

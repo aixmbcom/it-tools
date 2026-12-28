@@ -136,4 +136,111 @@ line two" }</pre>
 <h3>Is my input uploaded when I decode here?</h3>
 <p>No, decoding happens locally in your browser tab, which is the safe way to inspect tokens and payloads from real systems.</p>`,
   },
+  {
+    slug: 'cron-every-5-minutes-and-why-cron-job-not-running',
+    title: 'Cron Every 5 Minutes: What */5 and 0 0 * * * Mean, and Why a Job Does Not Run',
+    description: 'Write a cron expression that runs every 5 minutes, read 0 0 * * * correctly, and debug timezone, PATH, percent-sign and permission reasons a cron job never runs.',
+    date: '2026-12-28',
+    toolPath: '/crontab-generator',
+    toolName: 'Crontab generator',
+    body: `<p>You need a script to run every five minutes, you search for the expression, and you find <code>*/5 * * * *</code>. That part is easy. The confusing part comes later: the job runs at the wrong hour, runs sixty times instead of once, or does not run at all even though the same command works in your terminal. Almost all of those surprises come from how cron reads its five fields and how little of your shell environment it inherits.</p>
+<p>If you want to build or check an expression first, use our <a href="/crontab-generator">crontab generator</a> — it explains the schedule in plain English in your browser — then use the checklist below when a job misbehaves on a real server.</p>
+<h2>The five fields, in order</h2>
+<p>A classic crontab line is five time fields followed by the command. There is no seconds field:</p>
+<pre>minute  hour  day-of-month  month  day-of-week  command
+0-59    0-23  1-31          1-12   0-7          /path/to/script.sh</pre>
+<p>A star means every allowed value. A comma makes a list (<code>0,30</code>), a hyphen makes a range (<code>1-5</code>), and a slash makes a step (<code>*/5</code>). Hours use a 24-hour clock, so 9 PM is <code>21</code>, never <code>9 PM</code>. In the day-of-week field both <code>0</code> and <code>7</code> mean Sunday on Linux cron; Monday is <code>1</code> and Friday is <code>5</code>, which is why weekday jobs end in <code>1-5</code>. Month and weekday names such as <code>JAN</code> and <code>MON</code> work in many implementations, but numbers travel better between systems.</p>
+<h2>Every 5 minutes means on the clock, not from now</h2>
+<pre>*/5 * * * * /path/to/script.sh</pre>
+<p>The step counts from the start of the minute field, so this runs at minutes 0, 5, 10, 15 and so on up to 55 — twelve times an hour, 288 times a day, always aligned to the clock. If you save the crontab at 10:07, the first run is 10:10, not 10:12. Cron has no memory of when you installed the line, and no expression means five minutes from now; if you truly need a delay relative to an event, that is a queue or a sleep inside a program, not a schedule.</p>
+<p>Two look-alikes cause most mistakes. <code>5 * * * *</code> runs once an hour, at five past. <code>* * * * *</code> runs every minute. And steps only divide evenly when the number divides the field: <code>*/7</code> in minutes fires at 0, 7, 14 … 56, then again at 0 of the next hour, leaving one four-minute gap. The safe minute steps are 2, 3, 4, 5, 6, 10, 12, 15, 20 and 30. In the day-of-month field a step starts at 1, so <code>0 0 */5 * *</code> is midnight on the 1st, 6th, 11th, 16th, 21st, 26th and 31st — not every five days across a month boundary.</p>
+<h2>What 0 0 * * * and other common lines mean</h2>
+<pre>0 * * * *        every hour, on the hour
+0 0 * * *        every day at 00:00
+0 9 * * 1-5      Monday to Friday at 09:00
+30 2 * * 0       Sundays at 02:30
+0 0 1 * *        the first day of each month at 00:00
+0 */6 * * *      at 00:00, 06:00, 12:00 and 18:00</pre>
+<p>Notice the minute is pinned to <code>0</code> in each of these. Leaving it as a star, as in <code>* 9 * * 1-5</code>, runs the job every minute of the 9 AM hour — sixty runs instead of one. The shortcuts <code>@hourly</code>, <code>@daily</code>, <code>@weekly</code> and <code>@monthly</code> mean the same as the matching five-field lines on systems that support them.</p>
+<h2>The day-of-month / day-of-week trap</h2>
+<p>When both day fields are restricted, classic cron runs the job when <em>either</em> one matches, not when both do. So <code>0 0 13 * 5</code> does not mean Friday the 13th; it runs every Friday and on every 13th of the month. If you really need Friday the 13th, run a daily or weekly job and let the script check the date itself. This either/or rule is documented behaviour, not a bug, and it surprises almost everyone once.</p>
+<h2>Which timezone? The server clock, not yours</h2>
+<p><code>0 0 * * *</code> is midnight in the timezone the cron daemon uses, which on many cloud servers is UTC. A backup you meant for midnight in Shanghai then runs at 08:00 local time. Check with <code>date</code> and <code>timedatectl</code> on the server before blaming the expression. Some cron implementations accept a <code>CRON_TZ=Asia/Shanghai</code> line at the top of the crontab; support varies, so verify it on your system or simply convert the hour to the server timezone. Daylight-saving changes add one more wrinkle: a job scheduled inside a skipped hour may run late or not at all, and a job in a repeated hour usually runs once. If exact local wall-clock time matters, test around a clock change.</p>
+<h2>Why the job does not run: a working checklist</h2>
+<ol>
+<li><strong>Is it installed for the right user?</strong> <code>crontab -l</code> shows your crontab; a job added as root does not appear there, and a job that needs root will fail silently in yours. Check the cron service itself is running.</li>
+<li><strong>Use absolute paths.</strong> Cron starts with a minimal <code>PATH</code> and none of your shell profile. <code>python3 script.py</code> that works in your terminal may fail in cron. Write <code>/usr/bin/python3 /home/you/script.py</code>, and remember the working directory is usually your home directory, not the script folder.</li>
+<li><strong>Escape percent signs.</strong> In a crontab, an unescaped <code>%</code> is turned into a newline and everything after it becomes standard input. Date formats are the classic victim: write <code>date +\\%Y-\\%m-\\%d</code> in the crontab, or move the command into a script file where no escaping is needed.</li>
+<li><strong>Make the script executable, or call its interpreter.</strong> A script needs the execute permission and a shebang line such as <code>#!/bin/sh</code>, or invoke it as <code>/bin/sh /path/to/script.sh</code>. Our <a href="/chmod-calculator">chmod calculator</a> shows which permission numbers mean what.</li>
+<li><strong>Capture the output.</strong> Cron discards or mails output, and on many servers that mail goes nowhere. Append <code>&gt;&gt; /tmp/myjob.log 2&gt;&amp;1</code> while debugging so errors land in a file you can read. Also check the system log with <code>journalctl</code> or the cron entries in <code>/var/log/syslog</code> to confirm the job was even started.</li>
+<li><strong>Test as cron would.</strong> Run the exact command line, as the same user, from a different directory. If it only works inside your project folder or with your environment variables set, cron will not reproduce that.</li>
+<li><strong>Watch for overlap.</strong> Cron does not wait for the previous run. A five-minute job that sometimes takes seven minutes will eventually run two copies at once. Guard it with <code>flock -n /tmp/myjob.lock /path/to/script.sh</code> so a second copy exits instead of piling up.</li>
+</ol>
+<h2>Seconds, and other schedulers</h2>
+<p>Classic cron cannot run every 30 seconds; its smallest unit is one minute. The usual workaround is two lines, one plain and one with <code>sleep 30</code> before the command, but a systemd timer or a proper job queue is cleaner. Also mind the dialect: Quartz and Spring add a seconds field at the front, AWS EventBridge wraps the expression in <code>cron(...)</code> with a year field, and GitHub Actions uses the classic five fields but may delay or drop runs at busy times. Copying an expression between these systems without adjusting the field count is a reliable way to schedule nonsense.</p>
+<h2>Frequently asked questions</h2>
+<h3>Does */5 start counting when I save the crontab?</h3>
+<p>No. It is aligned to the clock: minutes 0, 5, 10 and so on, regardless of when the line was installed.</p>
+<h3>Why did my daily job run at 8 AM instead of midnight?</h3>
+<p>Almost certainly timezone: the server clock is probably UTC while you expected local time. Check <code>date</code> on the server and convert the hour, or set a timezone if your cron supports it.</p>
+<h3>The command works in my terminal but not in cron. Why?</h3>
+<p>Environment. Cron has a short <code>PATH</code>, no shell profile and a different working directory. Absolute paths, an explicit interpreter and output redirected to a log file find the cause quickly.</p>
+<h3>How do I check an expression before installing it?</h3>
+<p>Paste it into the <a href="/crontab-generator">crontab generator</a> and read the plain-English explanation, then sanity-check the timezone and the day-field rule on the server itself.</p>`,
+  },
+  {
+    slug: 'chmod-755-vs-644-vs-777-permission-denied-fix',
+    title: 'chmod 755 vs 644 vs 777: Fix Permission Denied Without Opening Everything',
+    description: 'What chmod 755, 644, 600 and 777 really allow, why 777 is the wrong fix for permission denied, and how ownership, directory execute and recursive chmod solve it safely.',
+    date: '2026-12-28',
+    toolPath: '/chmod-calculator',
+    toolName: 'Chmod calculator',
+    body: `<p>An upload fails, a script will not start, or the web server answers 403 Forbidden, and the first fix the internet offers is <code>chmod -R 777</code>. It often makes the error disappear — by giving every account on the machine permission to read, change and run those files. On a shared server that includes other websites and any compromised process. The real cause is usually smaller: the wrong owner, a directory that cannot be entered, or one missing execute bit.</p>
+<p>Use our <a href="/chmod-calculator">chmod calculator</a> to turn checkboxes into the matching command, and this guide to pick numbers you can defend afterwards.</p>
+<h2>Three digits: owner, group, others</h2>
+<p>Every file and directory on Linux and macOS has three sets of permissions: for its owner, for its group, and for everyone else. Each set is a digit built by adding read (4), write (2) and execute (1):</p>
+<pre>7 = rwx   read + write + execute
+6 = rw-   read + write
+5 = r-x   read + execute
+4 = r--   read only
+0 = ---   nothing</pre>
+<p>So <code>chmod 755 script.sh</code> gives the owner <code>rwx</code> and both the group and others <code>r-x</code>. In <code>ls -l</code> output you see it as <code>-rwxr-xr-x</code>: the first character is the type (<code>-</code> file, <code>d</code> directory), then the three permission groups in the same owner/group/others order. The symbolic form says the same thing in letters: <code>chmod u=rwx,g=rx,o=rx</code> is exactly 755, and <code>chmod u+x</code> adds execute for the owner only. Prefer <code>u+x</code> over a bare <code>+x</code> when only you should run the file, because a bare <code>+x</code> can add execute for group and others too, subject to your umask.</p>
+<h2>The numbers you actually need</h2>
+<pre>644  rw-r--r--  ordinary files: HTML, images, configs without secrets
+755  rwxr-xr-x  directories, and scripts or programs others may run
+600  rw-------  private files: SSH keys, .env files, password configs
+700  rwx------  private directories: ~/.ssh, personal scripts
+775  rwxrwxr-x  shared team directories where the group must write
+777  rwxrwxrwx  everyone can do everything — almost never correct</pre>
+<p>The everyday server rule is 755 for directories and 644 for files. Directories need the execute bit for a different reason than programs: on a directory, <code>x</code> means you may enter it and reach the files inside, <code>r</code> means you may list the names, and <code>w</code> means you may create or delete entries. That last point surprises people: deleting a file depends on write permission on its directory, not on the file itself, so a read-only file in a writable directory can still be deleted. It also means a directory set to 777 lets anyone remove or replace the files inside it, whatever the files themselves say.</p>
+<h2>Why 777 is the wrong fix</h2>
+<p>Permission denied usually means the process doing the work is not the file owner and does not have the bit it needs. A PHP site that cannot write its uploads folder is the classic case: the files belong to your login user, but the web server runs as <code>www-data</code> or a similar account. <code>chmod 777</code> hides that mismatch by opening the folder to everyone, including any other site or user on the same machine, who can then drop in a script the server will happily execute.</p>
+<p>The smaller fix is ownership. Give the one directory the server must write to the server account, and keep the mode tight:</p>
+<pre>sudo chown www-data:www-data /var/www/site/uploads
+sudo chmod 755 /var/www/site/uploads</pre>
+<p>Use 775 instead only when a group genuinely needs write access as well. Before changing anything, look at what you have: <code>ls -l</code> for files, <code>ls -ld</code> for a directory itself, and check which user the failing process runs as. Half of all permission mysteries end at that step.</p>
+<h2>Recursive chmod without making every file executable</h2>
+<p><code>chmod -R 755 /var/www/site</code> is another common shortcut, and it marks every image, stylesheet and text file executable. It rarely breaks anything immediately, but it is sloppy and can matter where a server decides what to run by permission bits. Set directories and files separately instead:</p>
+<pre>find /var/www/site -type d -exec chmod 755 {} +
+find /var/www/site -type f -exec chmod 644 {} +</pre>
+<p>Then re-apply 600 to anything holding secrets, because the sweep just made it world-readable. New files get their starting mode from your umask: the common umask of 022 turns the default 666 for files into 644 and 777 for directories into 755, which is why fresh uploads usually arrive with sane permissions already.</p>
+<h2>Still denied, even with generous permissions?</h2>
+<ul>
+<li><strong>A parent directory blocks the path.</strong> Every directory above the file needs execute permission for the process user. <code>namei -l /var/www/site/uploads/file.txt</code> prints each level with its owner and mode, which finds the blocking folder in seconds.</li>
+<li><strong>SSH refuses your key.</strong> Private keys must be 600 and the <code>~/.ssh</code> directory 700; SSH deliberately ignores keys that other users could read, with an error about permissions being too open.</li>
+<li><strong>The script has no execute bit or a broken first line.</strong> <code>Permission denied</code> when running <code>./script.sh</code> often just needs <code>chmod u+x script.sh</code>. If it then fails with a bad interpreter message, the shebang line may carry Windows line endings from an editor on another machine.</li>
+<li><strong>Something else is enforcing rules.</strong> A read-only filesystem, a <code>noexec</code> mount, access control lists shown as a <code>+</code> in <code>ls -l</code>, or SELinux/AppArmor can all deny access that the digits seem to allow. At that point more chmod will not help; read the actual error and the system log.</li>
+</ul>
+<h2>The extra digits: sticky bit and setgid</h2>
+<p>Occasionally you will see four digits. The leading one adds special bits: <code>1777</code> on <code>/tmp</code> is the sticky bit, which lets everyone write to the shared directory but only delete their own files. <code>2775</code> on a team directory is setgid, making new files inherit the directory group so collaborators keep access. These are deliberate designs for shared folders, not stronger versions of 777 to sprinkle on a website.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is the difference between 755 and 644?</h3>
+<p>Only the execute bits. 755 (<code>rwxr-xr-x</code>) suits directories and programs; 644 (<code>rw-r--r--</code>) suits ordinary files that nobody needs to run.</p>
+<h3>Is chmod 777 ever acceptable?</h3>
+<p>On a throwaway local test folder, maybe. On anything reachable by a web server or shared with other users, it trades a small ownership fix for a standing invitation. Fix the owner instead.</p>
+<h3>How do I make a script executable only for me?</h3>
+<p><code>chmod 700 script.sh</code>, or <code>chmod u+x script.sh</code> if the read and write bits are already right. The <a href="/chmod-calculator">chmod calculator</a> shows the resulting letters before you run the command.</p>
+<h3>I set 777 and it still fails. What now?</h3>
+<p>Check the parent directories with <code>namei -l</code>, confirm the process user and file owner, and look for read-only mounts, ACLs or SELinux denials. The digits are only one layer of the decision.</p>`,
+  },
 ];

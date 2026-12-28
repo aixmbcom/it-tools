@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useHead } from '@vueuse/head';
 import { guides } from './guides.data';
-useHead({ title: 'Guides - Kix Dev Tools', meta: [{ name: 'description', content: 'Practical developer guides: fix invalid JSON, check JWT expiry, and solve Base64 decoding errors. Free, in your browser.' }] });
+useHead({ title: 'Guides - Kix Dev Tools', meta: [{ name: 'description', content: 'Practical developer guides: fix invalid JSON, check JWT expiry, solve Base64 errors, schedule cron jobs and fix chmod permissions. Free, in your browser.' }] });
 </script>
 <template>
   <div class="guides">
