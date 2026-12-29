@@ -1,10 +1,11 @@
-export interface Guide { slug: string; title: string; description: string; date: string; toolPath: string; toolName: string; body: string }
+export interface Guide { slug: string; title: string; description: string; date: string; toolPath: string; toolName: string; body: string; /** Article language; guides exist in English and Chinese only. */ lang?: 'en' | 'zh'; /** Slug of the same guide in the other language, if it exists. */ pairSlug?: string }
 
 // Source order is chronological (append new guides at the end);
 // the exported list is sorted newest-first by date for every list view.
 const guidesByDate: Guide[] = [
   {
     slug: 'fix-invalid-json-errors',
+    lang: 'en',
     title: 'Invalid JSON? Fix the 7 Errors That Break JSON.parse',
     description: 'JSON.parse failing? Fix trailing commas, single quotes, unquoted keys, Python True/None, comments and cut-off responses, with examples for each error.',
     date: '2026-12-26',
@@ -55,6 +56,7 @@ line two" }</pre>
   },
   {
     slug: 'check-jwt-expiration-exp-claim',
+    lang: 'en',
     title: 'Has This JWT Expired? Reading the exp Claim Without a Library',
     description: 'Decode a JWT payload, read exp, iat and nbf as Unix seconds, and tell expired from not-yet-valid — plus why decoding is not verifying.',
     date: '2026-12-26',
@@ -100,6 +102,7 @@ line two" }</pre>
   },
   {
     slug: 'base64-decode-invalid-character-fix',
+    lang: 'en',
     title: 'Base64 Decode Failed? Fix Invalid Character and Padding Errors',
     description: 'atob invalid character, incorrect padding, Base64url dashes and data URI prefixes: diagnose why Base64 decoding fails and fix each cause.',
     date: '2026-12-26',
@@ -140,6 +143,8 @@ line two" }</pre>
   },
   {
     slug: 'cron-every-5-minutes-and-why-cron-job-not-running',
+    lang: 'en',
+    pairSlug: 'cron-every-5-minutes-job-not-running-zh',
     title: 'Cron Every 5 Minutes: What */5 and 0 0 * * * Mean, and Why a Job Does Not Run',
     description: 'Write a cron expression that runs every 5 minutes, read 0 0 * * * correctly, and debug timezone, PATH, percent-sign and permission reasons a cron job never runs.',
     date: '2026-12-28',
@@ -192,6 +197,8 @@ line two" }</pre>
   },
   {
     slug: 'chmod-755-vs-644-vs-777-permission-denied-fix',
+    lang: 'en',
+    pairSlug: 'chmod-755-vs-644-vs-777-zh',
     title: 'chmod 755 vs 644 vs 777: Fix Permission Denied Without Opening Everything',
     description: 'What chmod 755, 644, 600 and 777 really allow, why 777 is the wrong fix for permission denied, and how ownership, directory execute and recursive chmod solve it safely.',
     date: '2026-12-28',
@@ -244,6 +251,117 @@ find /var/www/site -type f -exec chmod 644 {} +</pre>
 <p><code>chmod 700 script.sh</code>, or <code>chmod u+x script.sh</code> if the read and write bits are already right. The <a href="/chmod-calculator">chmod calculator</a> shows the resulting letters before you run the command.</p>
 <h3>I set 777 and it still fails. What now?</h3>
 <p>Check the parent directories with <code>namei -l</code>, confirm the process user and file owner, and look for read-only mounts, ACLs or SELinux denials. The digits are only one layer of the decision.</p>`,
+  },
+  {
+    slug: 'cron-every-5-minutes-job-not-running-zh',
+    lang: 'zh',
+    pairSlug: 'cron-every-5-minutes-and-why-cron-job-not-running',
+    title: 'Cron 每 5 分钟执行一次怎么写？*/5、0 0 * * * 是什么意思，任务不跑怎么查',
+    description: 'cron 每五分钟执行的表达式怎么写、0 0 * * * 怎么读，以及任务不运行的时区、PATH、百分号和权限原因，逐项排查。',
+    date: '2026-12-28',
+    toolPath: '/crontab-generator',
+    toolName: 'Crontab 生成器',
+    body: `<p>你想让一个脚本每五分钟跑一次，搜到的表达式是 <code>*/5 * * * *</code>，这一步不难。真正让人头疼的是后面：任务在错误的整点跑、一个小时跑了六十次、或者在终端里明明能跑的命令放进 crontab 就毫无动静。这些意外大多来自两件事：cron 怎么读它的五个字段，以及它继承到的 shell 环境少得可怜。</p>
+<p>先想写好或核对表达式，可以用本站的<a href="/crontab-generator">Crontab 生成器</a>，它会在浏览器里用大白话解释这个计划；服务器上任务不听话时，再按下面这份清单逐项排查。</p>
+<h2>五个字段，顺序别记错</h2>
+<p>经典 crontab 一行是五个时间字段加命令，没有秒这一位：</p>
+<pre>分钟  小时  日  月  星期  命令
+0-59  0-23  1-31  1-12  0-7  /path/to/script.sh</pre>
+<p>星号表示该字段的每一个取值；逗号是列表（如 <code>0,30</code>），连字符是范围（如 <code>1-5</code>），斜杠是步长（如 <code>*/5</code>）。小时用 24 小时制，晚上 9 点写 <code>21</code>，不能写 <code>9 PM</code>。星期字段里 0 和 7 在 Linux cron 上都表示周日，周一是 1、周五是 5，所以工作日任务以 <code>1-5</code> 结尾。月份和星期的英文缩写（如 <code>JAN</code>、<code>MON</code>）在很多实现里也能用，但数字在不同系统之间更通用。</p>
+<h2>每 5 分钟是按时钟对齐，不是保存后 5 分钟</h2>
+<pre>*/5 * * * * /path/to/script.sh</pre>
+<p>步长从分钟字段的起点数起，所以它在 0、5、10、15……55 分运行，一小时十二次、一天 288 次，永远和时钟对齐。10:07 保存 crontab，第一次运行是 10:10，不是 10:12。cron 不记得你什么时候装的这一行，也没有任何表达式表示“从现在起五分钟”；真需要相对某个事件延迟，那是队列或者程序内部 sleep 的事，不是定时计划的事。</p>
+<p>两个长得很像的写法最容易写错：<code>5 * * * *</code> 是每小时的 05 分跑一次；<code>* * * * *</code> 是每分钟都跑。步长还要能整除字段才均匀：分钟里写 <code>*/7</code> 会在 0、7、14……56 分触发，然后下一个整点的 0 分再来，中间留一个四分钟的间隔。分钟字段安全的步长是 2、3、4、5、6、10、12、15、20、30。日字段的步长从 1 数起，所以 <code>0 0 */5 * *</code> 是每月 1、6、11、16、21、26、31 日的零点，并不是跨月连续的每五天。</p>
+<h2>0 0 * * * 和其他常见写法是什么意思</h2>
+<pre>0 * * * *        每小时整点
+0 0 * * *        每天 00:00
+0 9 * * 1-5      周一到周五 09:00
+30 2 * * 0       每周日 02:30
+0 0 1 * *        每月 1 日 00:00
+0 */6 * * *      00:00、06:00、12:00、18:00</pre>
+<p>注意这些写法的分钟都钉死为 <code>0</code>。如果留成星号，比如 <code>* 9 * * 1-5</code>，任务会在 9 点这一小时里每分钟跑一次，六十次而不是一次。支持简写的系统里，<code>@hourly</code>、<code>@daily</code>、<code>@weekly</code>、<code>@monthly</code> 和对应的五字段写法等价。</p>
+<h2>日和星期同时限制时是“或”，不是“且”</h2>
+<p>两个日期字段都被限制时，经典 cron 在<em>任意一个</em>匹配时就运行，而不是两个都匹配。所以 <code>0 0 13 * 5</code> 不是“13 号星期五”，而是每个星期五加上每个月的 13 号都跑。真要 13 号星期五，就每天或每周跑一次，让脚本自己检查日期。这是文档里写明的行为，不是 bug，几乎每个人都会被它坑一次。</p>
+<h2>时区看服务器时钟，不看你的手表</h2>
+<p><code>0 0 * * *</code> 是 cron 守护进程所在时区的零点，很多云服务器是 UTC。于是你以为的上海零点备份，实际在本地早上 8 点跑。先在服务器上用 <code>date</code> 和 <code>timedatectl</code> 确认，再怀疑表达式。有些 cron 实现支持在 crontab 顶部写 <code>CRON_TZ=Asia/Shanghai</code>，但支持情况不一，要么在你的系统上验证，要么直接把小时换算成服务器时区。夏令时切换还会再添一层麻烦：落在被跳过那一小时里的任务可能迟到或不跑，落在重复那一小时里的通常只跑一次。在意本地墙钟时间的任务，切换日前后要实测。</p>
+<h2>任务不跑的工作清单</h2>
+<ol>
+<li><strong>装在对的用户下面了吗？</strong><code>crontab -l</code> 看的是你自己的 crontab；用 root 加的任务不会出现在这里，需要 root 的任务放在你的 crontab 里会静默失败。顺便确认 cron 服务本身在运行。</li>
+<li><strong>用绝对路径。</strong>cron 的 <code>PATH</code> 很短，也不加载你的 shell 配置。终端里能跑的 <code>python3 script.py</code> 在 cron 里可能找不到。写成 <code>/usr/bin/python3 /home/you/script.py</code>，并记住工作目录通常是你的家目录，不是脚本所在文件夹。</li>
+<li><strong>百分号要转义。</strong>在 crontab 里，未转义的 <code>%</code> 会被变成换行，后面的内容变成标准输入。日期格式是经典受害者：在 crontab 里写 <code>date +\%Y-\%m-\%d</code>，或者把命令搬进脚本文件，就不用转义了。</li>
+<li><strong>脚本要可执行，或者写明解释器。</strong>脚本需要执行权限和 <code>#!/bin/sh</code> 这样的 shebang 行，或者用 <code>/bin/sh /path/to/script.sh</code> 调用。本站的 <a href="/chmod-calculator">chmod 计算器</a> 可以查每个权限数字的含义。</li>
+<li><strong>把输出记下来。</strong>cron 的输出要么被丢弃要么发邮件，很多服务器上那封邮件无处可去。排查时在命令后加 <code>&gt;&gt; /tmp/myjob.log 2&gt;&amp;1</code>，错误会落进你能看的文件。再用 <code>journalctl</code> 或 <code>/var/log/syslog</code> 里的 cron 记录确认任务到底启动过没有。</li>
+<li><strong>按 cron 的方式测试。</strong>用同一个用户、在别的目录里，原样运行那一整行命令。如果它只在你的项目目录里、或只在你设了环境变量时才能跑，cron 是复现不了的。</li>
+<li><strong>小心重叠运行。</strong>cron 不等上一次跑完。一个五分钟任务偶尔跑七分钟，早晚会有两个副本同时运行。用 <code>flock -n /tmp/myjob.lock /path/to/script.sh</code> 挡住第二个副本，让它直接退出而不是叠罗汉。</li>
+</ol>
+<h2>秒级需求和其他调度器</h2>
+<p>经典 cron 跑不了每 30 秒，它的最小单位是一分钟。常见凑法是写两行，一行正常、一行在命令前 <code>sleep 30</code>，但 systemd timer 或正经的任务队列更干净。另外注意方言差异：Quartz 和 Spring 在最前面加了秒字段，AWS EventBridge 把表达式包在 <code>cron(...)</code> 里还多一个年份字段，GitHub Actions 用经典五字段但繁忙时可能延迟或丢弃运行。把表达式在这些系统之间原样复制、不调整字段数，是排出一堆莫名其妙计划的可靠方法。</p>
+<h2>常见问题</h2>
+<h3>*/5 是从我保存 crontab 那一刻开始数吗？</h3>
+<p>不是。它和时钟对齐：在 0、5、10……分运行，和这一行什么时候装的无关。</p>
+<h3>我的每日任务为什么早上 8 点才跑，而不是零点？</h3>
+<p>几乎肯定是时区：服务器时钟多半是 UTC，你以为的是本地时间。在服务器上查 <code>date</code> 并换算小时，或在 cron 支持时设置时区。</p>
+<h3>命令在终端能跑，在 cron 里不行，为什么？</h3>
+<p>环境不同。cron 的 <code>PATH</code> 很短、没有 shell 配置、工作目录也不一样。绝对路径、写明解释器、把输出重定向到日志文件，很快就能找到原因。</p>
+<h3>装之前怎么核对表达式？</h3>
+<p>把表达式粘贴到<a href="/crontab-generator">Crontab 生成器</a>里读大白话解释，再在服务器上核对时区和日期字段的“或”规则。</p>`,
+  },
+  {
+    slug: 'chmod-755-vs-644-vs-777-zh',
+    lang: 'zh',
+    pairSlug: 'chmod-755-vs-644-vs-777-permission-denied-fix',
+    title: 'chmod 755、644、777 有什么区别？Permission denied 别乱开 777',
+    description: 'chmod 755、644、600、777 分别允许什么，为什么 777 不是权限被拒的正确解法，以及属主、目录执行位和递归 chmod 怎么安全处理。',
+    date: '2026-12-28',
+    toolPath: '/chmod-calculator',
+    toolName: 'chmod 计算器',
+    body: `<p>上传失败、脚本起不来、或者 Web 服务器回了个 403 Forbidden，网上给的第一个药方往往是 <code>chmod -R 777</code>。它经常能让报错消失——代价是这台机器上的每个账号都能读、改、运行这些文件。在共享服务器上，这包括其他网站和任何被攻陷的进程。真正的原因通常小得多：属主不对、目录进不去、或者少了一个执行位。</p>
+<p>用本站的 <a href="/chmod-calculator">chmod 计算器</a> 把勾选框换算成命令，再用这篇挑一组事后说得清道理的数字。</p>
+<h2>三位数字：属主、属组、其他人</h2>
+<p>Linux 和 macOS 上每个文件和目录都有三组权限：属主的、属组的、其他所有人的。每组是一个数字，由读（4）、写（2）、执行（1）相加得到：</p>
+<pre>7 = rwx   读 + 写 + 执行
+6 = rw-   读 + 写
+5 = r-x   读 + 执行
+4 = r--   只读
+0 = ---   什么都没有</pre>
+<p>所以 <code>chmod 755 script.sh</code> 给属主 <code>rwx</code>，给属组和其他人 <code>r-x</code>。在 <code>ls -l</code> 的输出里它显示为 <code>-rwxr-xr-x</code>：第一个字符是类型（<code>-</code> 文件、<code>d</code> 目录），后面三组权限按属主/属组/其他人的顺序排列。符号写法用字母表达同样的意思：<code>chmod u=rwx,g=rx,o=rx</code> 恰好就是 755，<code>chmod u+x</code> 只给属主加执行。只想自己能运行文件时，优先写 <code>u+x</code> 而不是光秃秃的 <code>+x</code>，因为裸 <code>+x</code> 在 umask 允许时可能连属组和其他人一起加。</p>
+<h2>真正用得上的数字</h2>
+<pre>644  rw-r--r--  普通文件：HTML、图片、不含密钥的配置
+755  rwxr-xr-x  目录，以及允许别人运行的脚本或程序
+600  rw-------  私密文件：SSH 私钥、.env、含密码的配置
+700  rwx------  私密目录：~/.ssh、个人脚本目录
+775  rwxrwxr-x  属组必须能写的团队共享目录
+777  rwxrwxrwx  所有人什么都能做——几乎永远不对</pre>
+<p>服务器上的日常规矩是目录 755、文件 644。目录需要执行位的原因和程序不同：在目录上，<code>x</code> 表示能进入并访问里面的文件，<code>r</code> 表示能列出文件名，<code>w</code> 表示能创建或删除条目。最后一点最出人意料：删文件取决于所在目录的写权限，不取决于文件本身，所以可写目录里的只读文件照样能被删。这也意味着目录设成 777 时，任何人都能删掉或替换里面的文件，不管文件本身写的是什么权限。</p>
+<h2>为什么 777 是错的解法</h2>
+<p>权限被拒，通常意味着干活的进程不是文件属主，又没有它需要的那个位。PHP 站点写不了自己的 uploads 目录是经典场景：文件属于你的登录用户，但 Web 服务器以 <code>www-data</code> 之类的账号运行。<code>chmod 777</code> 用“向所有人敞开”掩盖了这个错位，包括同一台机器上的其他站点和用户，他们随后就能放进一个服务器会乖乖执行的脚本。</p>
+<p>更小的修法是改属主。把服务器必须写的那个目录交给服务器账号，权限保持收紧：</p>
+<pre>sudo chown www-data:www-data /var/www/site/uploads
+sudo chmod 755 /var/www/site/uploads</pre>
+<p>只有属组确实也需要写时才用 775。改任何东西之前，先看清现状：文件用 <code>ls -l</code>，目录本身用 <code>ls -ld</code>，再确认出问题的进程以哪个用户运行。一半的权限谜题在这一步就结束了。</p>
+<h2>递归 chmod 又不把每个文件都变成可执行</h2>
+<p><code>chmod -R 755 /var/www/site</code> 是另一个常见捷径，它会把每张图片、每个样式表和文本文件都标成可执行。通常不会立刻出事，但很邋遢，在按权限位决定运行什么的服务器上还可能真出事。把目录和文件分开设置：</p>
+<pre>find /var/www/site -type d -exec chmod 755 {} +
+find /var/www/site -type f -exec chmod 644 {} +</pre>
+<p>然后把含密钥的文件重新设回 600，因为刚才那一扫已经让它全世界可读了。新文件的起始权限由 umask 决定：常见的 umask 022 会把文件默认的 666 变成 644、目录默认的 777 变成 755，这就是新上传的文件通常自带合理权限的原因。</p>
+<h2>权限给得很宽了，还是被拒？</h2>
+<ul>
+<li><strong>上级目录挡路。</strong>文件之上的每一层目录都需要进程用户的执行权限。<code>namei -l /var/www/site/uploads/file.txt</code> 会逐层打印属主和权限，几秒钟就能找到挡路的那个文件夹。</li>
+<li><strong>SSH 拒绝你的私钥。</strong>私钥必须是 600、<code>~/.ssh</code> 目录必须是 700；SSH 会故意忽略其他用户能读的私钥，并报权限太开放的错误。</li>
+<li><strong>脚本没有执行位，或者第一行坏了。</strong>运行 <code>./script.sh</code> 报 Permission denied，往往只需要 <code>chmod u+x script.sh</code>。如果随后报解释器错误，shebang 行可能带着在另一台机器编辑时留下的 Windows 换行符。</li>
+<li><strong>还有别的规则在执法。</strong>只读文件系统、<code>noexec</code> 挂载、<code>ls -l</code> 里显示为 <code>+</code> 的访问控制列表（ACL）、SELinux/AppArmor，都可能拒绝数字上看似允许的访问。到这一步再 chmod 也没用，要去读真正的报错和系统日志。</li>
+</ul>
+<h2>多出来的那一位：粘滞位和 setgid</h2>
+<p>偶尔你会看到四位数字。最前面一位是特殊位：<code>/tmp</code> 上的 <code>1777</code> 是粘滞位，让所有人都能往共享目录写，但只能删自己的文件。团队目录上的 <code>2775</code> 是 setgid，让新文件继承目录的属组，协作者不至于失去访问权。这些是为共享文件夹刻意设计的东西，不是“更强的 777”，别往网站上撒。</p>
+<h2>常见问题</h2>
+<h3>755 和 644 有什么区别？</h3>
+<p>只差执行位。755（<code>rwxr-xr-x</code>）适合目录和程序；644（<code>rw-r--r--</code>）适合没人需要运行的普通文件。</p>
+<h3>chmod 777 有能接受的时候吗？</h3>
+<p>一次性的本地测试文件夹，也许。只要 Web 服务器能碰到、或和其他用户共享，它就是拿一个小的属主修法换一张长期敞开的邀请函。改属主吧。</p>
+<h3>怎么让脚本只有我能运行？</h3>
+<p><code>chmod 700 script.sh</code>；如果读写位已经对了，<code>chmod u+x script.sh</code> 也可以。运行命令前，可以先在 <a href="/chmod-calculator">chmod 计算器</a> 里看它对应的字母形式。</p>
+<h3>我设了 777 还是失败，接下来查什么？</h3>
+<p>用 <code>namei -l</code> 查上级目录，确认进程用户和文件属主，再看只读挂载、ACL 或 SELinux 的拒绝记录。数字只是判定的一层。</p>`,
   },
 ];
 
