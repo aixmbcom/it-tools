@@ -1,5 +1,5 @@
 import fs from 'node:fs'; import path from 'node:path';
-const dist='dist', base='https://tools.kixtools.com', today='2026-12-28'; // bump when site content changes; guide/legal pages use their own dates
+const dist='dist', base='https://tools.kixtools.com', today='2026-12-29'; // bump when site content changes; guide/legal pages use their own dates
 const en=fs.readFileSync('locales/en.yml','utf8');
 // parse tools section titles/descriptions (2-space tool key, 4-space fields)
 const tools={}; let cur=null,inTools=false;
@@ -67,7 +67,7 @@ for(const l of legal){const url=`${base}/${l.slug}/`;urls.push([url,l.date]);
 fs.writeFileSync(path.join(dist,'404.html'),shell.replace(/<title>.*?<\/title>/,'<title>Page not found - Kix Dev Tools</title>').replace('</head>','<meta name="robots" content="noindex" /></head>'));
 // guides
 const gsrc=fs.readFileSync('src/pages/guides.data.ts','utf8');
-const guides=[...gsrc.matchAll(/slug: '([^']+)',\s*title: '([^']+)',\s*description: '([^']+)',\s*date: '([^']+)',[\s\S]*?body: `([\s\S]*?)`,\n  \}/g)].map(m=>({slug:m[1],title:m[2],desc:m[3],date:m[4],body:m[5]}));
+const guides=[...gsrc.matchAll(/slug: '([^']+)',\s*title: '([^']+)',\s*description: '([^']+)',\s*date: '([^']+)',[\s\S]*?body: `([\s\S]*?)`,\n  \}/g)].map(m=>({slug:m[1],title:m[2],desc:m[3],date:m[4],body:m[5]})).sort((a,b)=>b.date.localeCompare(a.date)); // newest first in noscript list + llms.txt
 urls.push([`${base}/guides/`,today]);
 fs.mkdirSync(path.join(dist,'guides'),{recursive:true});
 fs.writeFileSync(path.join(dist,'guides','index.html'),shell.replace(/<title>.*?<\/title>/,'<title>Guides - Kix Dev Tools</title>').replace(/(<meta name="description" content=")[^"]*(")/,'$1Practical developer guides: fix invalid JSON, check JWT expiry, solve Base64 errors, schedule cron jobs and fix chmod permissions. Free, in your browser.$2').replace(/(<link rel="canonical" href=")[^"]*(")/,`$1${base}/guides/$2`).replace(/(<meta property="og:url" content=")[^"]*(")/,`$1${base}/guides/$2`).replace('<div id="app"></div>',`<div id="app"></div><noscript><h1>Guides</h1>${guides.map(g=>`<p><a href="/guides/${g.slug}/">${esc(g.title)}</a> - ${esc(g.desc)}</p>`).join('')}</noscript>`));

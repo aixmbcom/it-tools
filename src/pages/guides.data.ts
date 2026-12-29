@@ -1,6 +1,8 @@
 export interface Guide { slug: string; title: string; description: string; date: string; toolPath: string; toolName: string; body: string }
 
-export const guides: Guide[] = [
+// Source order is chronological (append new guides at the end);
+// the exported list is sorted newest-first by date for every list view.
+const guidesByDate: Guide[] = [
   {
     slug: 'fix-invalid-json-errors',
     title: 'Invalid JSON? Fix the 7 Errors That Break JSON.parse',
@@ -244,3 +246,6 @@ find /var/www/site -type f -exec chmod 644 {} +</pre>
 <p>Check the parent directories with <code>namei -l</code>, confirm the process user and file owner, and look for read-only mounts, ACLs or SELinux denials. The digits are only one layer of the decision.</p>`,
   },
 ];
+
+/** Newest first (date descending); stable sort keeps same-day order. */
+export const guides: Guide[] = [...guidesByDate].sort((a, b) => b.date.localeCompare(a.date));
