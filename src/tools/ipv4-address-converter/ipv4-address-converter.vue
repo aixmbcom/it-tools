@@ -15,11 +15,11 @@ const convertedSections = computed(() => {
     },
     {
       label: 'Hexadecimal: ',
-      value: convertBase({ fromBase: 10, toBase: 16, value: String(ipInDecimal) }).toUpperCase(),
+      value: convertBase({ fromBase: 10, toBase: 16, value: String(ipInDecimal) }).toUpperCase().padStart(8, '0'),
     },
     {
       label: 'Binary: ',
-      value: convertBase({ fromBase: 10, toBase: 2, value: String(ipInDecimal) }),
+      value: convertBase({ fromBase: 10, toBase: 2, value: String(ipInDecimal) }).padStart(32, '0'),
     },
     {
       label: 'Ipv6: ',
