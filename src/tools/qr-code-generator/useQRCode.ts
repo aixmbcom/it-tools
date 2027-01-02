@@ -14,12 +14,22 @@ export function useQRCode({
   options?: QRCodeToDataURLOptions
 }) {
   const qrcode = ref('');
+  let generation = 0;
 
   watch(
     [text, background, foreground, errorCorrectionLevel].filter(isRef),
     async () => {
-      if (get(text)) {
-        qrcode.value = await QRCode.toDataURL(get(text).trim(), {
+      const currentGeneration = ++generation;
+      const value = get(text)?.trim() ?? '';
+
+      if (!value) {
+        // Clear the previous code instead of leaving a stale, downloadable QR.
+        qrcode.value = '';
+        return;
+      }
+
+      try {
+        const dataUrl = await QRCode.toDataURL(value, {
           color: {
             dark: get(foreground),
             light: get(background),
@@ -28,6 +38,16 @@ export function useQRCode({
           errorCorrectionLevel: get(errorCorrectionLevel) ?? 'M',
           ...options,
         });
+
+        if (currentGeneration === generation) {
+          qrcode.value = dataUrl;
+        }
+      }
+      catch {
+        // e.g. text too long for a QR code: clear instead of keeping the old code.
+        if (currentGeneration === generation) {
+          qrcode.value = '';
+        }
       }
     },
     { immediate: true },

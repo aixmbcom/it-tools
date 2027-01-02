@@ -80,10 +80,16 @@ describe('json-to-csv service', () => {
         { a: 'hello "world"', b: 2 },
       ];
 
-      expect(convertArrayToCsv({ array })).toMatchInlineSnapshot(`
-        "a,b
-        hello \\\\\\"world\\\\\\",2"
-      `);
+      // RFC 4180: wrap in quotes and double the inner quotes (no backslashes).
+      expect(convertArrayToCsv({ array })).toBe('a,b\n"hello ""world""",2');
+    });
+
+    it('when a value contains a line break, it is wrapped in double quotes', () => {
+      expect(convertArrayToCsv({ array: [{ a: 'line1\nline2', b: 2 }] })).toBe('a,b\n"line1\nline2",2');
+    });
+
+    it('serializes nested objects as JSON instead of [object Object]', () => {
+      expect(convertArrayToCsv({ array: [{ a: { x: 1 } }] })).toBe('a\n"{""x"":1}"');
     });
   });
 });

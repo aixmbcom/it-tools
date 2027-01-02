@@ -17,10 +17,13 @@ function serializeValue(value: unknown): string {
     return '';
   }
 
-  const valueAsString = String(value).replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/"/g, '\\"');
+  const valueAsString = typeof value === 'object' ? JSON.stringify(value) : String(value);
 
-  if (valueAsString.includes(',')) {
-    return `"${valueAsString}"`;
+  // RFC 4180: fields containing a comma, double quote or line break must be
+  // wrapped in double quotes, and inner double quotes are doubled ("").
+  // Backslash-escaping (\" or \n) is not valid CSV and corrupts the data.
+  if (/[",\r\n]/.test(valueAsString)) {
+    return `"${valueAsString.replace(/"/g, '""')}"`;
   }
 
   return valueAsString;
@@ -29,7 +32,7 @@ function serializeValue(value: unknown): string {
 function convertArrayToCsv({ array }: { array: Record<string, unknown>[] }): string {
   const headers = getHeaders({ array });
 
-  const rows = array.map(item => headers.map(header => serializeValue(item[header])));
+  const rows = array.map(item => headers.map(header => serializeValue(item[header])).join(','));
 
-  return [headers.join(','), ...rows].join('\n');
+  return [headers.map(header => serializeValue(header)).join(','), ...rows].join('\n');
 }

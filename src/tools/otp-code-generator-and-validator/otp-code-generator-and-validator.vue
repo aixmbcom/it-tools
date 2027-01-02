@@ -39,6 +39,10 @@ const { qrcode } = useQRCode({
   options: { width: 210 },
 });
 
+// Only derive codes/QR/hex from a valid base32 secret; otherwise the tool
+// would happily display plausible-looking codes computed from garbage input.
+const isValidSecret = computed(() => /^[A-Z234567]+$/i.test(secret.value));
+
 const secretValidationRules = [
   {
     message: 'Secret should be a base32 string',
@@ -69,7 +73,7 @@ const secretValidationRules = [
       </template>
     </c-input-text>
 
-    <div>
+    <div v-if="isValidSecret">
       <TokenDisplay :tokens="tokens" />
 
       <n-progress :percentage="(100 * interval) / 30" :color="theme.primaryColor" :show-indicator="false" />
@@ -77,8 +81,8 @@ const secretValidationRules = [
         Next in {{ String(Math.floor(30 - interval)).padStart(2, '0') }}s
       </div>
     </div>
-    <div mt-4 flex flex-col items-center justify-center gap-3>
-      <n-image :src="qrcode" />
+    <div v-if="isValidSecret" mt-4 flex flex-col items-center justify-center gap-3>
+      <n-image v-if="qrcode" :src="qrcode" />
       <c-button :href="keyUri" target="_blank">
         Open Key URI in new tab
       </c-button>
@@ -87,7 +91,7 @@ const secretValidationRules = [
   <div style="max-width: 350px">
     <InputCopyable
       label="Secret in hexadecimal"
-      :value="base32toHex(secret)"
+      :value="isValidSecret ? base32toHex(secret) : ''"
       readonly
       placeholder="Secret in hex will be displayed here"
       mb-5

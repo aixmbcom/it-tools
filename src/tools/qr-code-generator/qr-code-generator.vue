@@ -58,8 +58,8 @@ const { download } = useDownloadFileFromBase64({ source: qrcode, filename: 'qr-c
       </n-gi>
       <n-gi>
         <div flex flex-col items-center gap-3>
-          <n-image :src="qrcode" width="200" />
-          <c-button @click="download">
+          <n-image v-if="qrcode" :src="qrcode" width="200" />
+          <c-button :disabled="!qrcode" @click="download">
             Download qr-code
           </c-button>
         </div>

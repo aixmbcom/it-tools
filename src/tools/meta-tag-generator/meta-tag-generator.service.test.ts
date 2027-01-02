@@ -22,5 +22,12 @@ describe('meta-tag-generator', () => {
       expect(result).toContain('<meta name="twitter:title" content="My Title" />');
       expect(result).not.toContain(' value="');
     });
+
+    it('escapes quotes, ampersands and angle brackets in attribute values', () => {
+      const result = generateMeta({ title: 'He said "hi" & <bye>' });
+
+      expect(result).toContain('<meta property="og:title" content="He said &quot;hi&quot; &amp; &lt;bye&gt;" />');
+      expect(result).not.toContain('content="He said "hi"');
+    });
   });
 });

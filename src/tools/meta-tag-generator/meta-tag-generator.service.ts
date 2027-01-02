@@ -84,8 +84,16 @@ function flattenMetadata(metadata: MetadataConfig | undefined, { separator = ':'
   return acc;
 }
 
+function escapeAttributeValue(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 function metaToString({ flatMetadata: { key, value }, type }: { flatMetadata: MetadataFlat; type: string }): string {
-  return `<meta ${type.trim()}="${key.trim()}" content="${value.trim()}" />`;
+  return `<meta ${type.trim()}="${escapeAttributeValue(key.trim())}" content="${escapeAttributeValue(value.trim())}" />`;
 }
 
 function generateMetaForType({
