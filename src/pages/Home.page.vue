@@ -12,7 +12,10 @@ import { guides } from './guides.data';
 const toolStore = useToolStore();
 
 useHead({ title: 'Free Developer Tools Online: JSON, Base64, JWT | Kix Dev Tools' });
-const { t } = useI18n();
+const { t, locale } = useI18n();
+// Homepage stays tool-first: only the 3 newest guides in the current
+// language as a small list below all tools; full list lives on /guides/.
+const latestGuides = computed(() => guides.filter(g => (g.lang ?? 'en') === (locale.value === 'zh' ? 'zh' : 'en')).slice(0, 3));
 
 const favoriteTools = computed(() => toolStore.favoriteTools);
 
@@ -82,33 +85,34 @@ function onUpdateFavoriteTools() {
       </div>
 
       <h3 class="mb-5px mt-25px text-neutral-400 font-500">
-        Guides
-      </h3>
-      <div class="grid grid-cols-1 gap-12px md:grid-cols-3">
-        <div v-for="g in guides" :key="g.slug" class="guide-card">
-          <RouterLink :to="`/guides/${g.slug}`">{{ g.title }}</RouterLink>
-          <p>{{ g.description }}</p>
-          <span>{{ g.date }}</span>
-        </div>
-      </div>
-      <p class="mt-10px"><RouterLink to="/guides">All guides →</RouterLink></p>
-
-      <h3 class="mb-5px mt-25px text-neutral-400 font-500">
         {{ $t('home.categories.allTools') }}
       </h3>
       <div class="grid grid-cols-1 gap-12px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2 xl:grid-cols-4">
         <ToolCard v-for="tool in toolStore.tools" :key="tool.name" :tool="tool" />
+      </div>
+
+      <div class="guides-strip">
+        <div class="guides-strip-head">
+          <h3>{{ locale === 'zh' ? '最新指南' : 'Latest guides' }}</h3>
+          <RouterLink to="/guides">{{ locale === 'zh' ? '全部文章 →' : 'All guides →' }}</RouterLink>
+        </div>
+        <ul>
+          <li v-for="g in latestGuides" :key="g.slug">
+            <RouterLink :to="`/guides/${g.slug}`">{{ g.title }}</RouterLink>
+            <span>{{ g.date }}</span>
+          </li>
+        </ul>
       </div>
     </div>
   </div>
 </template>
 
 <style scoped lang="less">
-.guide-card{border:1px solid rgba(128,128,128,.25);border-radius:14px;padding:16px}.guide-card p{opacity:.75;line-height:1.6;font-size:14px}.guide-card span{opacity:.55;font-size:12px}
+.guides-strip{margin-top:36px;border-top:1px solid rgba(128,128,128,.25);padding-top:16px}.guides-strip-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.guides-strip h3{margin:0;font-size:16px}.guides-strip ul{list-style:none;margin:10px 0 0;padding:0}.guides-strip li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;font-size:14px}.guides-strip li span{opacity:.55;font-size:12px;white-space:nowrap}
 .kix-hero{max-width:820px;margin:0 auto 28px;padding:28px;border-radius:18px;background:linear-gradient(135deg,#0f766e,#134e4a);color:#ecfdf5}
 .kix-hero h1{font-size:32px;line-height:1.2;margin:0 0 10px}
 .kix-hero p{margin:0;line-height:1.7;color:#ccfbf1}
-@media(max-width:640px){.guide-card{border:1px solid rgba(128,128,128,.25);border-radius:14px;padding:16px}.guide-card p{opacity:.75;line-height:1.6;font-size:14px}.guide-card span{opacity:.55;font-size:12px}
+@media(max-width:640px){.guides-strip{margin-top:36px;border-top:1px solid rgba(128,128,128,.25);padding-top:16px}.guides-strip-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.guides-strip h3{margin:0;font-size:16px}.guides-strip ul{list-style:none;margin:10px 0 0;padding:0}.guides-strip li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;font-size:14px}.guides-strip li span{opacity:.55;font-size:12px;white-space:nowrap}
 .kix-hero{padding:20px}.kix-hero h1{font-size:24px}}
 .height-enter-active,
 .height-leave-active {
