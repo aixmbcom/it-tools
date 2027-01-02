@@ -18,6 +18,10 @@ syncRef(
   locale,
   useStorage('locale', locale),
 );
+
+watch(locale, (value) => {
+  document.documentElement.lang = value;
+}, { immediate: true });
 </script>
 
 <template>
