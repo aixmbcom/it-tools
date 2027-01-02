@@ -133,7 +133,7 @@ tools:
     description: Hash passwords with bcrypt, the Blowfish-based algorithm, or check a plain-text candidate against an existing bcrypt hash.
 
   crontab-generator:
-    title: Crontab generator
+    title: Cron Expression Generator
     description: Build cron expressions step by step, validate existing schedules, and read a plain-English explanation of when they run.
 
   http-status-codes:
@@ -141,8 +141,8 @@ tools:
     description: Look up what each HTTP status code means, from successful responses and redirects to client and server errors.
 
   sql-prettify:
-    title: SQL prettify and format
-    description: Reindent tangled SQL into readable queries, choosing formatting rules that match the dialect your database actually speaks.
+    title: SQL Formatter
+    description: Format and beautify SQL online for free. Turn tangled queries into readable, indented SQL in your browser. No sign-up, no upload.
 
   benchmark-builder:
     title: Benchmark builder
@@ -193,8 +193,8 @@ tools:
     description: Reshape column-style lists by transposing, sorting, reversing, truncating, changing case, or adding prefixes and suffixes to every row.
 
   base64-string-converter:
-    title: Base64 string encoder/decoder
-    description: Ordinary text becomes Base64 here, and Base64 strings decode back into readable text, all inside your browser.
+    title: Base64 Encoder & Decoder
+    description: Encode text to Base64 or decode Base64 back to text online for free, with full UTF-8 support. Runs in your browser, no sign-up, no upload.
 
   toml-to-yaml:
     title: TOML to YAML
@@ -233,8 +233,8 @@ tools:
     description: Angle brackets, ampersands, quotes, and similar characters become HTML entities, while escaped entities return to plain characters.
 
   json-prettify:
-    title: JSON prettify and format
-    description: Drop in cramped JSON and get back an indented, syntax-friendly version that makes nested objects far easier to scan.
+    title: JSON Formatter
+    description: Format and beautify JSON online for free. Paste cramped JSON and get indented, readable output in your browser. No sign-up, no upload.
 
   docker-run-to-docker-compose-converter:
     title: Docker run to Docker compose converter
@@ -297,11 +297,11 @@ tools:
     description: Place two JSON documents side by side and highlight which keys or values were added, removed, or changed.
 
   jwt-parser:
-    title: JWT parser
-    description: Decode a JSON Web Token locally to inspect its header, payload claims, expiry, and other embedded fields.
+    title: JWT Decoder
+    description: Decode a JWT online for free and inspect its header, payload claims and expiry. Runs locally in your browser, so your token is never uploaded.
 
   date-converter:
-    title: Date-time converter
+    title: Timestamp Converter
     description: Timestamps and calendar dates switch between Unix time, ISO and RFC strings, UTC, Mongo ObjectIDs, and Excel values.
 
   phone-parser-and-formatter:
@@ -321,8 +321,8 @@ tools:
     description: Private internal networks get RFC 4193 unique local IPv6 addresses here, designed never to route over the public internet.
 
   hash-text:
-    title: Hash text
-    description: Fingerprint text with MD5, SHA-1, SHA-256, SHA-512, SHA3, RIPEMD-160, and other supported hash algorithms instantly in your browser.
+    title: Hash Generator
+    description: Generate MD5, SHA-1, SHA-256, SHA-512 and SHA3 hashes online for free. Instant results in your browser, no sign-up and nothing uploaded.
 
   json-to-toml:
     title: JSON to TOML
@@ -357,8 +357,8 @@ tools:
     description: Convert YAML configuration into JSON data structures ready for APIs, scripts, and tools that expect JSON input.
 
   uuid-generator:
-    title: UUIDs generator
-    description: Random UUIDs, those 128-bit identifiers used as unique keys, help records avoid colliding across distributed software systems.
+    title: UUID Generator
+    description: Generate random UUID v4 identifiers online for free, one or in bulk, and copy them instantly. Runs in your browser, no sign-up required.
 
   ipv4-address-converter:
     title: IPv4 address converter

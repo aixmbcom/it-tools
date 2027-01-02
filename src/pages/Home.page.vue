@@ -11,7 +11,7 @@ import { guides } from './guides.data';
 
 const toolStore = useToolStore();
 
-useHead({ title: 'Kix Dev Tools - Free Online Developer Tools' });
+useHead({ title: 'Free Developer Tools Online: JSON, Base64, JWT | Kix Dev Tools' });
 const { t } = useI18n();
 
 const favoriteTools = computed(() => toolStore.favoriteTools);
